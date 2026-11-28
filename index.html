@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中３ 二学期末考査 総合対策アプリ</title>
+<style>
+:root {
+  --bg: #10141d;
+  --panel: #191f2b;
+  --panel-2: #202838;
+  --line: #344154;
+  --text: #f2f5fa;
+  --muted: #9eacc0;
+  --red: #e83743;
+  --teal: #28a0a0;
+  --gold: #f2c66d;
+  --green: #60d6a8;
+  --radius: 18px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 15% 0%, #1a2b3a 0%, transparent 42%),
+    radial-gradient(ellipse at 100% 100%, #281c2a 0%, transparent 34%),
+    var(--bg);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans JP", "Yu Gothic", sans-serif;
+  overflow: hidden;
+}
+button, select, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--gold); outline-offset: 2px;
+}
+#app { height: 100vh; display: flex; flex-direction: column; }
+#appHeader {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  padding: 10px 22px; border-bottom: 1px solid var(--line);
+  background: #0b0f16ee; backdrop-filter: blur(8px); flex-shrink: 0; z-index: 10;
+}
+.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: .84rem; color: var(--muted); flex-wrap: wrap; }
+.breadcrumb .crumb { color: var(--muted); }
+.breadcrumb .crumb.current { color: var(--text); font-weight: 700; }
+.breadcrumb .sep { color: #4a5a70; }
+.header-actions { display: flex; gap: 8px; }
+.header-actions button {
+  border: 1px solid var(--line); background: var(--panel); color: #d9e1ec;
+  padding: 7px 13px; border-radius: 9px; font-size: .82rem; font-weight: 700; transition: .15s;
+}
+.header-actions button:hover { border-color: var(--teal); color: #fff; }
+.header-actions button:disabled { opacity: .35; cursor: not-allowed; }
+#main { flex: 1; overflow-y: auto; padding: 20px 24px; min-height: 0; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #33415a; border-radius: 99px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.eyebrow { color: var(--teal); font-size: .75rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+.pill { border: 1px solid #405067; border-radius: 99px; padding: 4px 10px; color: #b7c6d9; font-size: .74rem; font-weight: 750; display: inline-block; }
+
+/* Home */
+.home-screen { min-height: calc(100vh - 120px); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; }
+.home-screen h1 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); margin: 12px 0 8px; letter-spacing: .02em; }
+.home-sub { color: var(--muted); margin: 0 0 22px; font-size: .95rem; }
+.home-summary { display: grid; grid-template-columns: repeat(4, minmax(130px, 1fr)); gap: 12px; max-width: 760px; width: 100%; margin-bottom: 26px; }
+.home-sum-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px; }
+.home-sum-card .lbl { color: var(--muted); font-size: .76rem; }
+.home-sum-card .val { font-size: 1.4rem; font-weight: 850; color: var(--gold); margin-top: 4px; }
+.home-start-btn {
+  border: 0; border-radius: 14px; padding: 16px 44px; font-size: 1.05rem; font-weight: 850; letter-spacing: .04em;
+  background: linear-gradient(135deg, #35b8b8, var(--teal)); color: #06181a;
+  box-shadow: 0 10px 30px #28a0a033; transition: transform .15s ease, box-shadow .15s ease;
+}
+.home-start-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 36px #28a0a055; }
+.home-guide { color: var(--muted); margin-top: 22px; font-size: .85rem; line-height: 1.9; }
+.home-guide strong { color: var(--gold); }
+
+/* Subject cards */
+.subject-grid { display: grid; grid-template-columns: repeat(2, minmax(280px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; padding-top: 10px; }
+.subject-card {
+  background: linear-gradient(145deg, #202939, #171d28 70%); border: 1px solid #3a485c; border-radius: 20px;
+  padding: 26px; cursor: pointer; transition: .18s ease; text-align: left; color: var(--text);
+  display: flex; flex-direction: column; gap: 8px; min-height: 180px; box-shadow: 0 10px 30px #0002;
+}
+.subject-card:hover { transform: translateY(-3px); border-color: var(--teal); box-shadow: 0 16px 40px #0004; }
+.subject-card .icon { font-size: 2rem; }
+.subject-card .title { font-size: 1.3rem; font-weight: 850; }
+.subject-card .desc { color: var(--muted); font-size: .84rem; line-height: 1.7; }
+.subject-card .count { color: var(--teal); font-size: .8rem; font-weight: 700; margin-top: auto; }
+
+/* Home of subject */
+.sub-home { max-width: 1000px; margin: 0 auto; }
+.sub-home h2 { margin: 0 0 4px; font-size: 1.6rem; }
+.sub-home .lead { color: var(--muted); margin: 0 0 22px; font-size: .9rem; }
+.mode-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.mode-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px;
+  text-align: left; color: var(--text); transition: .16s ease; cursor: pointer;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.mode-card:hover { border-color: var(--teal); background: #1d2533; transform: translateY(-2px); }
+.mode-card .mtitle { font-size: 1.05rem; font-weight: 800; }
+.mode-card .mdesc { color: var(--muted); font-size: .82rem; line-height: 1.6; }
+.mode-card .mtag { display: inline-block; font-size: .7rem; color: var(--gold); border: 1px solid #6d5b2c; border-radius: 99px; padding: 2px 8px; margin-top: 6px; align-self: flex-start; }
+.link-card { text-decoration: none; }
+
+/* Quiz base */
+.quiz { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.quiz-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 0 4px 12px; border-bottom: 1px solid #2a3546; margin-bottom: 14px; flex-wrap: wrap;
+}
+.quiz-top .qtitle { font-weight: 800; color: var(--gold); font-size: 1rem; }
+.quiz-stats { display: flex; gap: 16px; font-size: .84rem; color: var(--muted); flex-wrap: wrap; }
+.quiz-stats strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.quiz-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+/* Flashcard */
+.flash {
+  flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(145deg, #202939, #171d28 70%); border: 1px solid #3a485c; border-radius: 20px;
+  padding: 22px 30px; min-height: 0; box-shadow: 0 18px 55px #0003; position: relative; overflow: hidden;
+}
+.flash::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--red); }
+.flash-label { color: var(--teal); font-size: .8rem; font-weight: 800; letter-spacing: .14em; }
+.flash-q { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px 0; min-height: 0; }
+.flash-q .qtext { font-size: clamp(1.1rem, 2vw, 1.55rem); font-weight: 700; line-height: 1.65; max-width: 900px; overflow-wrap: anywhere; }
+.flash-a { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px 0; min-height: 120px; }
+.flash-a .caption { color: var(--muted); font-size: .78rem; margin-bottom: 8px; }
+.flash-a .atext { font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 850; color: var(--gold); overflow-wrap: anywhere; line-height: 1.5; }
+.flash-a .atext.hidden { visibility: hidden; }
+.flash-bottom { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.btn {
+  border: 1px solid var(--line); background: #242e3e; color: var(--text); border-radius: 11px;
+  padding: 11px 18px; font-weight: 800; min-height: 44px; transition: .13s ease;
+}
+.btn:hover { transform: translateY(-1px); border-color: #60718a; }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+.btn.primary { background: var(--teal); border-color: var(--teal); color: #071719; }
+.btn.primary:hover { background: #42b8b2; }
+.btn.gold { background: #3a2f14; border-color: #92702f; color: #ffd988; }
+.btn.green { background: #15392f; border-color: #2c8f70; color: #8cf0c7; }
+.btn.danger { background: #3a1618; border-color: #8f2c34; color: #ffb3ba; }
+.nav-row { display: flex; gap: 10px; margin-top: 12px; }
+.nav-row .btn { flex: 1; }
+
+/* Choice mode */
+.choice-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.choice-q { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; font-size: clamp(1.05rem, 1.8vw, 1.4rem); font-weight: 700; line-height: 1.6; text-align: center; margin-bottom: 18px; }
+.choice-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; min-height: 0; }
+.choice-btn {
+  background: #1d2533; border: 1px solid var(--line); color: var(--text); border-radius: 14px;
+  padding: 16px 20px; font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 750; text-align: left;
+  transition: .13s ease; position: relative; min-height: 60px; display: flex; align-items: center; gap: 12px;
+}
+.choice-btn .num { display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 8px; background: #2a3444; color: var(--muted); font-size: .8rem; font-weight: 800; flex-shrink: 0; }
+.choice-btn:hover:not(:disabled) { border-color: var(--teal); background: #232d3f; }
+.choice-btn.correct { border-color: var(--green); background: #17392f; box-shadow: 0 0 0 2px #60d6a855; }
+.choice-btn.correct .num { background: var(--green); color: #062018; }
+.choice-btn.wrong { border-color: var(--red); background: #3a1519; }
+.choice-btn.wrong .num { background: var(--red); color: #fff; }
+.choice-btn:disabled { cursor: default; }
+.choice-result { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 18px; border-radius: 12px; background: #171d28; border: 1px solid var(--line); min-height: 60px; }
+.choice-result .msg { font-weight: 800; font-size: 1.05rem; }
+.choice-result .msg.ok { color: var(--green); }
+.choice-result .msg.ng { color: var(--red); }
+.choice-result .msg .ans { color: var(--gold); }
+
+/* Write mode */
+.write-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: stretch; max-width: 880px; margin: 0 auto; width: 100%; gap: 18px; }
+.write-q { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 28px 30px; font-size: clamp(1.05rem, 1.8vw, 1.35rem); font-weight: 700; line-height: 1.7; text-align: center; }
+.write-input-row { display: flex; gap: 12px; }
+.write-input-row input {
+  flex: 1; background: #0e131c; border: 2px solid var(--line); border-radius: 12px; color: var(--text);
+  padding: 14px 18px; font-size: 1.1rem; font-weight: 700; letter-spacing: .02em;
+}
+.write-input-row input:focus { border-color: var(--teal); outline: none; }
+.write-input-row input:disabled { opacity: .65; }
+.write-feedback { min-height: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.write-feedback .res { font-size: 1.3rem; font-weight: 850; }
+.write-feedback .res.ok { color: var(--green); }
+.write-feedback .res.ng { color: var(--red); }
+.write-feedback .ans { color: var(--gold); font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; text-align: center; }
+.gauge { height: 5px; background: #2a3444; border-radius: 99px; overflow: hidden; }
+.gauge > div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), var(--green)); }
+
+/* Fill (穴埋め) */
+.fill-wrap { flex: 1; display: flex; flex-direction: column; gap: 14px; max-width: 1000px; margin: 0 auto; width: 100%; min-height: 0; }
+.fill-q { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 22px; font-weight: 750; line-height: 1.6; font-size: 1rem; }
+.fill-answer { background: #141a24; border: 1px solid var(--line); border-radius: 14px; padding: 20px 24px; line-height: 2; font-size: 1.08rem; font-weight: 600; min-height: 100px; }
+.fill-answer .blank { display: inline-block; padding: 1px 8px; border-radius: 6px; background: #2a3444; border: 1px solid #4a5a70; color: var(--gold); font-weight: 800; margin: 0 2px; }
+.fill-answer .blank.current { border-color: var(--gold); background: #3d3013; animation: pulse 1.2s infinite; }
+.fill-answer .blank.filled { background: #17392f; border-color: var(--green); color: var(--green); }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 #f2c66d55; } 50% { box-shadow: 0 0 0 5px #f2c66d22; } }
+.fill-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fill-choices .choice-btn { min-height: 52px; }
+
+/* Result */
+.result-wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+.result-card { background: linear-gradient(145deg, #202939, #171d28 70%); border: 1px solid #3a485c; border-radius: 20px; padding: 32px 34px; text-align: center; }
+.result-card h2 { margin: 0 0 8px; font-size: 1.6rem; }
+.result-card .mode { color: var(--teal); font-size: .85rem; letter-spacing: .12em; font-weight: 800; }
+.result-stats { display: flex; justify-content: center; gap: 36px; margin: 22px 0 12px; flex-wrap: wrap; }
+.result-stats .rs { display: flex; flex-direction: column; gap: 4px; }
+.result-stats .rs .l { color: var(--muted); font-size: .78rem; }
+.result-stats .rs .v { font-size: 1.7rem; font-weight: 850; color: var(--gold); font-variant-numeric: tabular-nums; }
+.result-stats .rs .v.green { color: var(--green); }
+.result-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+.wrong-list { background: #141a24; border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; max-height: 260px; overflow-y: auto; text-align: left; }
+.wrong-list h3 { margin: 0 0 10px; color: var(--red); font-size: .95rem; }
+.wrong-list .wi { padding: 8px 0; border-bottom: 1px dashed #2a3444; font-size: .87rem; line-height: 1.6; }
+.wrong-list .wi:last-child { border-bottom: 0; }
+.wrong-list .wi .wq { color: var(--muted); }
+.wrong-list .wi .wa { color: var(--gold); font-weight: 700; }
+
+/* Denki */
+.denki-wrap { flex: 1; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.denki-guide { background: #17202e; border: 1px solid #2e3c50; border-radius: 12px; padding: 10px 16px; display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; font-size: .8rem; color: #b7c6d9; }
+.denki-guide b { color: var(--gold); }
+.denki-stage { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; min-height: 0; gap: 28px; }
+.denki-btn { border-radius: 16px; padding: 22px 26px; font-weight: 850; font-size: 1rem; min-width: 170px; min-height: 120px; border: 2px solid; transition: .13s; }
+.denki-btn.left { background: #2a1620; border-color: #8f2c4a; color: #ffb3c8; }
+.denki-btn.right { background: #14302c; border-color: #2c8f70; color: #8cf0c7; }
+.denki-btn:hover { transform: scale(1.04); }
+.denki-card {
+  flex: 1; max-width: 520px; background: linear-gradient(145deg, #222c3d, #171d28); border: 1px solid #3a485c;
+  border-radius: 20px; padding: 40px 30px; text-align: center; user-select: none; touch-action: none;
+  cursor: grab; min-height: 180px; display: flex; align-items: center; justify-content: center; font-size: clamp(1.3rem, 2.4vw, 1.9rem); font-weight: 850; line-height: 1.5; overflow-wrap: anywhere;
+  transition: transform .25s cubic-bezier(.3,.9,.4,1);
+}
+.denki-card:active { cursor: grabbing; }
+.denki-card.fly-left { transform: translateX(-120%) rotate(-12deg); opacity: 0; }
+.denki-card.fly-right { transform: translateX(120%) rotate(12deg); opacity: 0; }
+.denki-feedback {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 9rem; font-weight: 900; pointer-events: none; opacity: 0; transition: opacity .15s;
+  text-shadow: 0 0 30px currentColor;
+}
+.denki-feedback.show { opacity: 1; }
+.denki-feedback.ok { color: var(--green); }
+.denki-feedback.ng { color: var(--red); }
+
+/* Kanji flashcard */
+.kanji-wrap { max-width: 920px; margin: 0 auto; }
+.kanji-modebar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px; margin-bottom: 14px; background: #0b0f16; border: 1px solid var(--line); border-radius: 14px; }
+.kanji-modebar button { border: 0; border-radius: 10px; background: transparent; color: var(--muted); padding: 11px; font-weight: 800; transition: .15s; }
+.kanji-modebar button[aria-pressed="true"] { color: #fff; background: linear-gradient(135deg, #ba2836, var(--red)); }
+.kanji-toolbar { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+.kanji-toolbar select { background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 9px; padding: 8px 12px; }
+.kanji-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.kanji-stats .ks { background: #171d28; border: 1px solid #2d394b; border-radius: 11px; padding: 10px 12px; }
+.kanji-stats .ks .l { color: var(--muted); font-size: .74rem; }
+.kanji-stats .ks .v { font-size: 1.2rem; font-weight: 850; }
+.kanji-stats .ks .v.g { color: var(--green); }
+.kanji-stats .ks .v.r { color: var(--gold); }
+.kanji-progress { height: 5px; background: #2a3444; border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+.kanji-progress > div { height: 100%; background: linear-gradient(90deg, var(--teal), var(--green)); width: 0%; transition: width .2s; }
+
+@media (max-width: 900px) {
+  .subject-grid { grid-template-columns: 1fr; }
+  .home-summary { grid-template-columns: repeat(2, 1fr); }
+  .choice-grid { grid-template-columns: 1fr; }
+  .fill-choices { grid-template-columns: 1fr; }
+  .denki-btn { min-width: 110px; padding: 16px 14px; font-size: .85rem; }
+  .denki-card { font-size: 1.1rem; padding: 24px 16px; }
+  #main { padding: 12px; }
+  .header-actions button { padding: 6px 9px; font-size: .75rem; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="appHeader">
+    <div class="breadcrumb" id="breadcrumb"></div>
+    <div class="header-actions">
+      <button id="backBtn">◀ 戻る</button>
+      <button id="homeBtn">⌂ 全体ホーム</button>
+    </div>
+  </header>
+  <main id="main"></main>
+</div>
+<script>
+'use strict';
+
+/* =========================================================
+   Utility
+   ========================================================= */
+const $ = (sel) => document.querySelector(sel);
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function fmtTime(sec) {
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+function uniq(arr) { return [...new Set(arr)]; }
+
+/* =========================================================
+   DATA
+   ========================================================= */
+
+/* --- 公民_一問一答制 (193問) --- */
+const KOUMIN_QA = [
+  {c:'民主主義', a:'政治', q:'多様な意見がある場合に、その対立を調整し、合意を目指して話し合い、集団の中での揉め事を決めていく働きをなんという？'},
+  {c:'民主主義', a:'直接民主制', q:'国民が代表者を介さず、自分たちで直接、共同体の意思決定や法律・政策の制定に参加する政治体制をなんという？'},
+  {c:'民主主義', a:'間接民主制', q:'国民が選んだ代表者を介して共同体の意思決定や法律・制作の制定を行う政治体制をなんという？'},
+  {c:'民主主義', a:'民主主義', q:'国家や社会の権力・意思決定の仕組みが、一部の王や独裁者ではなく、その構成員である人民・国民にあり、国民自らが政治を決定する思想および政治体制のことをなんという？'},
+  {c:'民主主義', a:'議会制民主主義', q:'国民が選挙で選んだ代表者が、議会で話し合って行う政治を、間接民主制の別名としてなんという？'},
+  {c:'民主主義', a:'代議制', q:'間接民主制や議会制民主主義の別名であり、主権者が、選挙によって選んだ代表者が議会などを通じて国民の代わりに政策決定や立法を行う仕組みをなんという？'},
+  {c:'民主主義', a:'スイス', q:'一部の州において、有権者全員が集まって話し合い、挙手で採決を行うヨーロッパの国はどこ？'},
+  {c:'民主主義', a:'権力分立', q:'国家権力の集中を防ぎ、国民の自由と人権を守るために、統治権を複数の独立した機関に分けて相互に監視・抑制させる政治・法制度をなんという？'},
+  {c:'民主主義', a:'国民主権', q:'日本国憲法の基本原則に挙げられ、国の政治のあり方を最終的に決定する権力や正統性が、国民に帰属すると主張するものは何？'},
+  {c:'民主主義', a:'少数意見の尊重', q:'物事を決める際に多数決を用いる場合であっても、数の少ない人々の意見や権利を無視せず、十分な議論や配慮を行うという原則をなんという？'},
+  {c:'国会', a:'国会', q:'日本国憲法において「国権の最高機関」であり「国の唯一の立法機関」と定められる、国民の代表が集まって国の重要な決定を行う機関をなんという？'},
+  {c:'選挙', a:'直接選挙', q:'国民が代表者を選挙で直接選ぶ選挙方法をなんという？'},
+  {c:'選挙', a:'普通選挙', q:'一定の年齢に達したすべての国民に選挙権と被選挙権を認める選挙の体制をなんという？'},
+  {c:'選挙', a:'秘密選挙', q:'選挙の公正のために、無記名で投票を行う選挙体制をなんという？'},
+  {c:'選挙', a:'平等選挙', q:'選挙の公正のために、一人が一票を持つ選挙の原則をなんという？'},
+  {c:'選挙', a:'小選挙区制', q:'各選挙区から一人を選ぶ選挙制度をなんという？'},
+  {c:'選挙', a:'大選挙区制', q:'各選挙区から二人以上を選ぶ選挙制度をなんという？'},
+  {c:'選挙', a:'比例代表制', q:'各政党の得票率に応じて議席を配分する選挙制度をなんという？'},
+  {c:'選挙', a:'小選挙区比例代表並立制', q:'現在の衆議院議員の選挙で用いられている、小選挙区制と比例代表制を組み合わせた選挙制度は何？'},
+  {c:'選挙', a:'小選挙区比例代表併用制', q:'現在ドイツ連邦議会の選挙で用いられている、小選挙区制と比例代表制を組み合わせた選挙制度は何？'},
+  {c:'選挙', a:'一票の格差', q:'各選挙区における議員一人あたりの有権者数が異なる問題をなんという？'},
+  {c:'選挙', a:'ドント式', q:'ベルギーの法学者・数学者であるヴィクトル・(　　　)が考案した、主に参議院や衆議院の比例代表選挙などで、各政党の得票数に応じて議席を配分する計算方法をなんという？'},
+  {c:'選挙', a:'法の下の平等', q:'一票の格差について、2009年の衆議院議員選挙で議員一人あたりの有権者数に2倍以上の格差が生じた際に違憲状態との判決の根拠となった原則は何？'},
+  {c:'政党', a:'政党', q:'政治について同じ考えを持つ人が、政策など共通の目標を実現するために作る団体はなんと呼ばれるか。'},
+  {c:'政党', a:'公約', q:'選挙の際に政党は、社会が直面する課題や解決方法を示した何を国民に示す？'},
+  {c:'政党', a:'政権公約', q:'選挙の際に政党は、政権を担当した時に実施する政策でもある何を国民に示す？'},
+  {c:'政党', a:'マニフェスト', q:'政権公約の別称は、政党が選挙の際に国民に示す政権担当時に実施する政策でもある何？'},
+  {c:'政党', a:'政党政治', q:'政党を中心に運営される政治をなんという？'},
+  {c:'政党', a:'与党', q:'内閣を組織して政権に参加する政党をなんという？'},
+  {c:'政党', a:'野党', q:'与党以外の政党をなんと言う？'},
+  {c:'政党', a:'連立政権', q:'衆議院議員選挙において、どの政党も議会の過半数に達しない場合、複数の政党が協力して組織する政権はなんと呼ばれるか。'},
+  {c:'政党', a:'第一党', q:'ある議会の中で、最も多くの議席を獲得している政党を指してなんという？'},
+  {c:'政党', a:'二大政党制', q:'アメリカやイギリスのような国で見られる、2つの主要な政党が交互に、あるいは競争して政権を担う政党政治の体制のことをなんという？'},
+  {c:'政党', a:'多党制', q:'主に比例代表制の国で見られる、3つ以上の多くの政党が選挙を通じて政権の獲得や議席を競い合う政党政治の体制のことをなんという？'},
+  {c:'政党', a:'一党制', q:'法的にまたは事実上、1つの政党のみが政権を握り、他の政党の存在や活動を認めない、あるいは極度に制限する政党政治の体制のことをなんという？'},
+  {c:'政党', a:'自由民主党', q:'1955年に結党されて以来、戦後日本の政治で最も長く政権を担ってきた、保守主義・自由民主主義を掲げる中道右派から右派の政党は何？'},
+  {c:'政党', a:'公明党', q:'1964年に結成された、「生命・生活・生存」を最大に尊重する人間主義、中道主義を掲げている政党は何？'},
+  {c:'政党', a:'無党派層', q:'日本はこれに属する人が多いことが政治上の特徴である、支持政党のない層はなんと呼ばれるか。'},
+  {c:'世論', a:'世論', q:'政治、経済、社会などの様々な公共的な問題について、世間一般の人々が多く共有している意見や考え方をなんという？'},
+  {c:'世論', a:'マスメディア', q:'不特定多数の大衆に向けて、大量の情報を一斉に伝えるための媒体を総称してなんという？'},
+  {c:'世論', a:'メディアリテラシー', q:'メディアからの情報を受けて、何がより客観的であり真実であるかを判断し、活用する能力をなんという？'},
+  {c:'国会', a:'衆議院', q:'参議院とともに日本の国会を構成する二院制の下院をなんという？'},
+  {c:'国会', a:'参議院', q:'衆議院とともに日本の国会を構成する二院制の上院をなんという?'},
+  {c:'国会', a:'衆議院の優越', q:'内閣総理大臣の氏名などの、国の重要な議決について、国の政治が停滞しないよう、衆議院の思いを優先させることをなんという？'},
+  {c:'国会', a:'予算の先議', q:'日本国憲法第六十条一項で、予算を先に衆議院へ提出しなければならないとされることをなんという？'},
+  {c:'国会', a:'内閣不信任の決議', q:'日本国憲法第六十九条で、これを衆議院だけができるとした、内閣に対して退陣を迫る意思表示を行う決議をなんという？'},
+  {c:'国会', a:'両院協議会', q:'国会において、両院の議決が一致しない場合に、意見を調整するため両院から選ばれた委員で組織される会議をなんという？'},
+  {c:'国会', a:'不逮捕特権', q:'国会議員の特権の１つで、会期中に現行犯を除いて逮捕されることがないとする権利をなんという？'},
+  {c:'国会', a:'発言・表決の免責特権', q:'国会議員の特権の１つで、議員で行った演説・討論・表決について、国会の外でその責任を問われないとする権利をなんと言う？'},
+  {c:'国会', a:'二院制', q:'立法機関（議会）を性質や選出方法などが異なる2つの議院（上院と下院）で構成する制度をなんという？'},
+  {c:'国会', a:'議長', q:'国会において、衆議院と参議院のそれぞれのトップをなんという？'},
+  {c:'国会', a:'ねじれ国会', q:'これによって政治が停滞するとする意見もある、国会における両院の第一党が異なる状態をなんという？'},
+  {c:'国会', a:'歳費を受ける権利', q:'国会議員の特権の１つで、日本国憲法第四十九条で、国庫から相当額の歳費を受けるとする権利をなんという？'},
+  {c:'国会', a:'法律の制定', q:'日本国で唯一の立法機関である国会だけが行うことができる、国会の最も重大な仕事は何？'},
+  {c:'国会', a:'議員立法', q:'国会での法律の制定において、内閣が提出する閣法に対して、議員自らが提出・制定する法律をなんと言う？'},
+  {c:'国会', a:'弾劾裁判所', q:'不適任であると訴えられた裁判官について、罷免の是非を決めるために国会が設ける裁判所をなんという？'},
+  {c:'国会', a:'常会', q:'国会において、毎年１回、１月に召集され、法律案や予算案などの重要な議案を審議する会議をなんという?'},
+  {c:'国会', a:'臨時国会', q:'国会において、例年10月頃に、内閣の判断や参議院又は衆議院の四分の一以上の要求に基づいて召集される会議をなんという?'},
+  {c:'国会', a:'特別国会', q:'日本国憲法第54条により、衆議院の総選挙の日から30日以内に召集され、内閣総理大臣の指名を始めとする手続きが行われる会議をなんという?'},
+  {c:'国会', a:'委員会', q:'国会の両院において、本会議での最終的な審議の前に、少人数の議員に分かれて専門的、詳細に審議・審査を行う組織をなんという？'},
+  {c:'国会', a:'常任委員会', q:'国会の両院に設けられている委員会の内、予算委員会など、国会法に基づいて17つ常設されているものをなんという？'},
+  {c:'国会', a:'特別委員会', q:'国会で設けられる委員会の内、災害対策特別委員会など、必要に応じて設けられるものをなんという？'},
+  {c:'国会', a:'本会議', q:'国会において、各院の全議員で構成され、法案や予算案の審議が行われる会議をなんという?'},
+  {c:'国会', a:'公聴会', q:'国会において、重要な議案における委員会の審議のため、専門家などの意見を聞く何が開かれるか。'},
+  {c:'国会', a:'国政調査権', q:'国会の両院が、内閣の監視や、審議のための情報取得のために国政に関する事項について調査を行うことができる権利なんという？'},
+  {c:'内閣', a:'行政', q:'国会で決めた法律や予算に基づいて実際に国の仕事を行うことをなんという？'},
+  {c:'内閣', a:'内閣', q:'国の行政に責任を持ち、省・庁などの期間に分担して仕事を行う組織をなんという？'},
+  {c:'内閣', a:'内閣総理大臣', q:'内閣の首長であり、国の行政の最高責任者でもある、各国務大臣を指名する権限を持つ人物をなんという？'},
+  {c:'内閣', a:'首相', q:'憲法の条文に記載はないが新聞等のメディアで広く用いられる、内閣総理大臣の通称はなにか。'},
+  {c:'内閣', a:'国務大臣', q:'内閣総理大臣が、原則14人以内で国会議員から指名する、内閣の閣僚をなんという？'},
+  {c:'内閣', a:'議院内閣制', q:'内閣が国会の信任に基づいて成立し、国会に対して連帯して責任を負う政治制度をなんという?'},
+  {c:'内閣', a:'衆議院の解散', q:'内閣が、国会における内閣不信任の決議に伴って、10日以内にこれ又は総辞職を行わなければならない措置は何？'},
+  {c:'内閣', a:'総辞職', q:'内閣が、国会における内閣不信任の決議に伴って、10日以内にこれ又は衆議院の解散を行わなければならない措置は何？'},
+  {c:'内閣', a:'大統領制', q:'アメリカ等の国で行われる、国民によって選出された大統領が行政府の長を兼ね、議会とは厳格に分離・独立している政治体制をなんという？'},
+  {c:'内閣', a:'公務員', q:'日本の行政機関の職員をなんという？'},
+  {c:'内閣', a:'国家公務員', q:'公務員の内、国家機関に勤める人たちをなんという？'},
+  {c:'内閣', a:'地方公務員', q:'公務員の内、地方公共団体に勤める人たちをなんという？'},
+  {c:'内閣', a:'政令', q:'日本国憲法第73条第6号に基づき、国会が制定した法律を具体的に実施するために内閣が制定する命令をなんという？'},
+  {c:'内閣', a:'助言と承認', q:'内閣はその仕事として、天皇の国事行為に対して何と何を行うか。'},
+  {c:'内閣', a:'閣議', q:'内閣が、その職権を行うための意思決定を行う会議をなんという？'},
+  {c:'行政改革', a:'たてわり行政', q:'公務員が、所属する省庁や部署の管轄領域を優先し、横の連携や情報共有が不足している状態をなんという？'},
+  {c:'行政改革', a:'行政改革', q:'複雑化した行政の非効率を解消し新しい要望に答えるため、組織や運営を簡素化・効率化する取り組みをなんという？'},
+  {c:'行政改革', a:'民営化', q:'行政改革の一環で、国や地方公共団体が経営していた企業を、民間経営の企業にすることをなんという？'},
+  {c:'行政改革', a:'規制緩和', q:'行政改革の一環で、経済活動の自由度を高め、規制にかかる費用を削減するなどの目的で行われるものは何か。'},
+  {c:'行政改革', a:'奉仕者', q:'日本国憲法第十五条で、公務員は全体の何であると定められているか。'},
+  {c:'地方自治', a:'地方分権', q:'集中している権限や財源を地方公共団体に移譲し、地域のことはその地域が自らの選択と責任で決定・実施できるようにする仕組みをなんという？（⇔中央集権）'},
+  {c:'司法', a:'裁判', q:'社会生活における対立を裁判官などの第三者の判定により解決することをなんという？'},
+  {c:'司法', a:'司法権', q:'適正な手続きにより、法に基づいて裁判を行う権限をなんという？'},
+  {c:'司法', a:'裁判所', q:'日本では司法権の最高機関は何が担当するか。'},
+  {c:'司法', a:'最高裁判所', q:'東京に一箇所のみの、上告された事件についての裁判所の最終的な判決を出す裁判所な何か。'},
+  {c:'司法', a:'下級裁判所', q:'裁判所の内、最高裁判所でない４つをまとめてなんという？'},
+  {c:'司法', a:'高等裁判所', q:'全国に八箇所あり、控訴された事件の主に第二審を審議する裁判所は何か。'},
+  {c:'司法', a:'地方裁判所', q:'全国に五十箇所あり、家庭・簡易裁判所で扱わないすべての事件の第一審を審議する裁判所は何か。'},
+  {c:'司法', a:'家庭裁判所', q:'全国に五十箇所あり、主に家庭に関する事件や少年事件の第一審を原則非公開で審議する裁判所は何か。'},
+  {c:'司法', a:'簡易裁判所', q:'全国438箇所あり、140万円以下の民事事件と一部の刑事事件の第一審を審議する裁判所は何か。'},
+  {c:'司法', a:'三審制', q:'裁判における審議を慎重に行うため、同一の事件について3回まで裁判を受ける事ができる制度をなんという？'},
+  {c:'司法', a:'控訴', q:'第一審での判決に不満がある場合、上級の裁判所に行う申し立てをなんという？'},
+  {c:'司法', a:'上告', q:'高等裁判所での判決に不満がある場合、原則として最高裁判所に行う不服申立てをなんという？'},
+  {c:'司法', a:'公判', q:'起訴から裁判終了までの刑事裁判全体を指し、裁判所、検察官、被告人および弁護人が出席して法廷で行われる審理や判決の手続きをなんという？'},
+  {c:'司法', a:'裁判を受ける権利', q:'日本国憲法第三十二条で保障されている権利は何？'},
+  {c:'司法', a:'司法権の独立', q:'裁判所について、いかなる権力からも圧力や干渉を受けないとする原則は何？'},
+  {c:'司法', a:'裁判官の独立', q:'裁判官について、憲法と法律のみに拘束され、良心に従って裁判を行うとする原則は何？'},
+  {c:'司法', a:'傍聴', q:'裁判が公正に行われるために公開の法廷で行われるという原則に基づいて、誰もが自由に何をすることができるか。'},
+  {c:'司法', a:'違憲審査権', q:'憲法が裁判所に与えている、すべての法律、命令、規則又は処分が意見でないかを判断する権利をなんという？'},
+  {c:'司法', a:'憲法の番人', q:'最高裁判所は、違憲審査についての最終的な決定権を持つことからその通称をなんという？'},
+  {c:'司法', a:'心身の故障', q:'司法権の独立を確保するため、裁判官は弾劾裁判、国民審査と何に基づいてのみ罷免されるか。'},
+  {c:'司法', a:'弾劾裁判', q:'司法権の独立を確保するため、裁判官は心身の故障、国民審査と何に基づいてのみ罷免されるか。'},
+  {c:'司法', a:'国民審査', q:'最高裁判所の裁判官に任命された後最初の衆議院議員総選挙で罷免の是非をめぐって行われる国民投票をなんという？'},
+  {c:'司法', a:'再審制度', q:'裁判で、三審制を経て有罪判決が確定した後に、事実誤認などの重大な誤りが明らかになった場合、裁判をやり直す非常救済手続をなんという？'},
+  {c:'刑事', a:'民事裁判', q:'権利や義務についての対立を、互いに対等の立場で争う裁判をなんという？'},
+  {c:'刑事', a:'刑事裁判', q:'犯罪に当たる行為があったかどうかを判断し、有罪の場合に刑罰を言い渡す裁判をなんという？'},
+  {c:'刑事', a:'原告', q:'民事裁判において、訴えた人はなんと呼ばれるか。'},
+  {c:'刑事', a:'被告', q:'民事裁判において、訴えられた人はなんと呼ばれるか。'},
+  {c:'刑事', a:'検察官', q:'刑事事件において、捜査を行い、裁判所に起訴するかどうかを判断、裁判では被告人の有罪を立証する立場を取る国家公務員をなんという?'},
+  {c:'刑事', a:'警察官', q:'刑事事件において、第一次捜査を行い、検察官に事件を送致する国家公務員は何？'},
+  {c:'刑事', a:'被疑者', q:'刑事事件において、捜査の対象になっていて、且つ起訴されていない者をなんと呼ぶか。'},
+  {c:'刑事', a:'被告人', q:'刑事事件において、捜査機関による捜査のもと、検察官に起訴された者をなんと呼ぶか。'},
+  {c:'刑罰', a:'生命刑', q:'刑事裁判において、これに該当するのは死刑のみであり、有罪となった犯人の命を奪うことを目的とする刑罰を総称してなんという?'},
+  {c:'刑罰', a:'財産刑', q:'刑事裁判において、罰金や科料がこれに該当し、有罪となった犯人から金銭や財産を強制的に取り上げる刑罰を総称してなんという？'},
+  {c:'刑罰', a:'自由刑', q:'刑事裁判において、拘禁などがこれに該当し、有罪となった犯人を刑事施設に収容し、その移動や生活の自由を奪う刑罰を総称してなんという？'},
+  {c:'刑罰', a:'死刑', q:'現在日本では絞首のみによって行われ、刑法第九条において唯一の生命刑に定められる刑罰は何？'},
+  {c:'刑罰', a:'拘禁', q:'刑事裁判において、自由刑の一つであり、受刑者を刑事施設に収容して身体の自由を奪う刑罰をなんという？'},
+  {c:'刑罰', a:'罰金', q:'刑事裁判において、財産刑の一つであり、一万円以上の金銭を国に強制的に収めさせる刑罰をなんという？'},
+  {c:'刑罰', a:'科料', q:'刑事裁判において、財産刑の一つであり、千円以上一万円未満の金銭を強制的に収めさせる刑罰をなんと言う？'},
+  {c:'刑罰', a:'科料', q:'日本の刑法において規定されている最も軽い刑罰は何？'},
+  {c:'刑罰', a:'執行猶予', q:'刑事裁判において、有罪判決を言い渡す際に、その刑の執行を一定期間待つ制度をなんという?'},
+  {c:'刑事', a:'国選弁護人', q:'刑事事件において、経済的その他の理由から、被告人が自ら弁護士を選任できない際に、国費によって選任する弁護人をなんという?'},
+  {c:'刑事', a:'罪刑法定主義', q:'ある行為を犯罪として処罰するために、国会が制定する成文法によって、犯罪の条件や刑罰の重さを予め規定する必要があるとする刑法の原則は何？'},
+  {c:'刑事', a:'適正手続きの保障', q:'国家が国民の生命や自由を奪ったり、刑罰を科したりする際に、予め定められた正しい法律上の手順を踏まなければならないとする原則をなんという？'},
+  {c:'刑事', a:'推定無罪の原則', q:'刑事裁判で有罪判決が確定するまで、被疑者や被告人を無罪として扱わなければならないという、日本の刑法における原則は何？'},
+  {c:'刑事', a:'疑わしきは罰せず', q:'刑事裁判において、犯罪の事実が十分に証明できない場合、被告人を有罪にしてはならないとする、日本の刑法における原則は何？'},
+  {c:'刑事', a:'冤罪', q:'刑事裁判において、罪を犯していない人物が有罪として確定された判決を受けることをなんという?'},
+  {c:'刑事', a:'弁護士', q:'被疑者や被告人の権利を守り、冤罪の防止や適正な手続きの確保を行う専門家をなんという？'},
+  {c:'刑事', a:'黙秘権', q:'日本国憲法第三十八条一項において、「何人も、自己に不利益な供述を強要されない」と定められている、刑事裁判における憲法上の権利は何？'},
+  {c:'刑事', a:'令状', q:'日本国憲法第三十三条において、捜査機関が強制処分を行う際、事前に裁判官が審査したうえで発布する許可状・命令書をなんという？'},
+  {c:'地方自治', a:'住民自治', q:'地域の政治や行政運営を、国や中央政府ではなく地域住民自身の意思と責任によって行うという民主主義的な原則をなんという？'},
+  {c:'地方自治', a:'地方分権', q:'国に集中している権限や財源を各地方自治体へ移し、地域の課題を地域自らの判断と責任で解決できるようにする仕組みをなんという？'},
+  {c:'地方自治', a:'民主主義の学校', q:'地方自治は、住民が政治的な決定や合意に直接参加する経験を積めることから、別名”何”と呼ばれている？'},
+  {c:'地方自治', a:'地方公務員', q:'公務員の内、地方公共団体の行う事業に勤める人たちをなんという？'},
+  {c:'地方自治', a:'特別区', q:'東京都23区は、地方公共団体のうち、大都市制度の特例として、”何”と位置づけられる？'},
+  {c:'地方自治', a:'住民登録', q:'市区町村は、その仕事として、住民の住所や家族構成などを記録・公証する何を行っている？'},
+  {c:'地方自治', a:'水道の整備', q:'市区町村は、その仕事として、住民の水道利用のために何を行っている？'},
+  {c:'地方自治', a:'消防事業', q:'市区町村は、その仕事として、区域内での火災などにむけた何を行っている？'},
+  {c:'地方自治', a:'小中学校', q:'市区町村は、その仕事として、義務教育を行う何を設置している？'},
+  {c:'地方自治', a:'高校', q:'都道府県は、その仕事として、子どもに教育を施す何を設置している？'},
+  {c:'地方自治', a:'交通網の整備', q:'県は、その仕事として、住民の移動生活を支援するため、インフラ整備の一環である何を行っている？'},
+  {c:'地方自治', a:'警察業務', q:'県は、その仕事として、区域内での刑事事件などにむけた何を行っている？'},
+  {c:'地方自治', a:'首長', q:'都道府県知事や市区町村長など地方公共団体の長である人物を総称してなんという？'},
+  {c:'地方自治', a:'地方議会', q:'各都道府県や市区町村などの地方公共団体に置かれる議事機関を総称してなんという？'},
+  {c:'地方自治', a:'知事', q:'都道府県の首長をなんという？'},
+  {c:'地方自治', a:'予算', q:'地方公共団体の首長は、歳入と歳出の計画を示す何を作成する？'},
+  {c:'地方自治', a:'不信任決議', q:'地方議会は、首長に対して何を行う権利を有するか。'},
+  {c:'地方自治', a:'解散', q:'地方議会が不信任決議を出した際、首長は辞職あるいは何を行わなければならないか。'},
+  {c:'地方自治', a:'条例', q:'地方公共団体ごとに定められた決まりをなんという？'},
+  {c:'内閣', a:'政令', q:'法律を実施するための内閣の命令をなんという？'},
+  {c:'地方財政', a:'地方税', q:'住民が地方公共団体に治める税金をなんという？'},
+  {c:'地方自治', a:'地方分権改革', q:'国に集中している権限や財源を地方公共団体へ移し、地域のことは、住民に身近な地域で決めることを目指す一連の改革をなんという？'},
+  {c:'地方財政', a:'地方財政', q:'地方公共団体の行政における歳入と歳出の活動を総じてなんと呼ぶ？'},
+  {c:'地方財政', a:'依存財源', q:'地方公共団体の歳入の内、自主財源の不足を補うものをなんという？'},
+  {c:'地方財政', a:'自主財源', q:'地方公共団体の歳入の内、自治体自らの責任と権限で収入できるものをなんという？'},
+  {c:'地方財政', a:'国庫支出金', q:'地方公共団体が行う特定の事務や事業に対して、国が使途を指定して交付するお金をなんという？'},
+  {c:'地方財政', a:'地方交付税交付金', q:'地域間の財政力格差を調整するために、国が集めた税の一部を地方公共団体へ配分する資金をなんという？'},
+  {c:'地方財政', a:'地方債', q:'地方公共団体の依存財源の一種で、自治体が銀行に債券を発行して行う借金をなんという？'},
+  {c:'地方自治', a:'市町村合併', q:'2000年代に盛んに行われた、財政安定のために複数の市町村が一つになり、自治体の数を減らして再編することをなんという？'},
+  {c:'地方自治', a:'リコール', q:'地方自治における住民の直接請求において、解散・解職請求の仕組みをなんという？'},
+  {c:'地方自治', a:'住民投票', q:'地域の重要な決定において、住民の意思を直接確認するために投票を行うこと、またはその投票をなんという？'},
+  {c:'地方自治', a:'情報公開制度', q:'地方自治において、住民の知る権利を保障し、住民参加の基板とするために整備されている、地方の行政に関する情報を公開する制度をなんという？'},
+  {c:'地方自治', a:'NPO', q:'地域の問題に取り組む非営利組織をなんという？'},
+  {c:'地方自治', a:'NGO', q:'国際問題に取り組む非政府組織をなんという？'},
+  {c:'地方自治', a:'知る権利', q:'情報公開制度は、地方自治において、住民の何を保障することで適切な住民参加を可能にするために整備されている？'},
+  {c:'地方自治', a:'直接請求権', q:'地方自治において、有権者が一定数以上の署名を集め、地方公共団体に条例の制定・改廃や議会の解散などを直接求めることができる住民の権利は何？'},
+  {c:'地方自治', a:'住民参加', q:'地域の住民が公共政策の立案・決定・実施の過程や、まちづくり・地域課題の解決に主体的に関わることをなんという？'},
+  {c:'地方自治', a:'オンブズマン（パーソン）制度', q:'地方自治体や公的サービスなどに対する住民の苦情や権利侵害の申立てを受け、独立した第三者機関が公正・中立な立場で調査し、勧告などの提言を行う仕組みをなんという？'},
+  {c:'司法', a:'公判前整理手続き', q:'第一審の公判の前に、裁判所・検察官・弁護人が集まり、事件の争点を明確にし、証拠を整理して審理計画を立てる手続をなんという？'},
+  {c:'刑事', a:'人質司法', q:'逮捕・勾留された被疑者や被告人が容疑を否認したり黙秘したりする際に、保釈や釈放を認めず長期間身体拘束を続ける日本の刑事司法の実務運用を批判する言葉はなに？'},
+  {c:'地方自治', a:'社会参画', q:'私たち住民が地方自治を支えていくために必要となる、地方自治に積極的に参加していく態度や行動をなんという？'},
+  {c:'政党', a:'55年体制', q:'1955年に成立し、1993年まで続いた、自由民主党と日本社会党を軸とする日本の戦後政治体制をなんという？'},
+  {c:'地方自治', a:'監査', q:'自治体の事務や財務・事業管理が、法令や予算に沿って適正かつ効率的・効果的に行われているかを独立した機関がチェックする行為をなんという？'},
+  {c:'中央省庁', a:'総務省', q:'日本の行政制度や地方自治、情報通信、郵政、消防防災など、国家の基本的仕組みと国民生活の基盤を担う中央省庁は何？'},
+  {c:'中央省庁', a:'法務省', q:'基本法制の整備や法秩序の維持、国民の権利擁護、出入国管理など、日本の法務行政全般を担う中央省庁は何？'},
+  {c:'中央省庁', a:'外務省', q:'日本の外交や対外関係事務全般を担う国の行政機関は何？'},
+  {c:'中央省庁', a:'財務省', q:'国の予算や税制、国債、通貨・外国為替、関税などを通じて国家財政の健全な確保や経済・金融の安定を担う日本の行政機関は何？'},
+  {c:'中央省庁', a:'文部科学省', q:'教育や科学技術・学術、スポーツ、文化の振興などを担う日本の行政機関は何？'},
+  {c:'中央省庁', a:'厚生労働省', q:'医療・福祉・年金などの社会保障や、雇用・労働条件などの労働政策を担う日本の行政機関は何？'},
+  {c:'中央省庁', a:'農林水産省', q:'日本の行政機関の一つで、食料の安定供給や農業・林業・水産業の発展、農山漁村の振興などを担う国の省庁は何？'},
+  {c:'中央省庁', a:'経済産業省', q:'日本の経済や産業の発展、通商の円滑化、資源・エネルギーの安定供給などを担う国の行政機関は何？'},
+  {c:'中央省庁', a:'国土交通省', q:'日本の国土の利用・開発・保全やインフラ整備、交通政策、気象、海上の安全などを担う国の行政機関は何？'},
+  {c:'中央省庁', a:'環境省', q:'日本の環境保全や公害防止などを総合的に担う国の行政機関は何？'},
+  {c:'中央省庁', a:'防衛省', q:'日本の平和と独立を守り、国の安全を保つために防衛政策や自衛隊の管理・運営を担う国の行政機関は何？'},
+  {c:'中央省庁', a:'デジタル庁', q:'内閣において、どこの省にも属さず、日本全体のデジタル化を推進する国の行政機関は何？'},
+  {c:'中央省庁', a:'復興庁', q:'2012年の発足以来、東日本大震災からの復興を推進する司令塔として、内閣に設置された日本の国の行政機関は何？'},
+  {c:'中央省庁', a:'海上保安庁', q:'排他的経済水域の監視など、日本の海上の安全と治安を確保する国土交通省の外局は何？'},
+  {c:'中央省庁', a:'資源エネルギー庁', q:'日本の資源やエネルギーに関する政策を担当する経済産業省の外局は何？'}
+];
+
+/* --- 公民_一問一答_数字等 (66問) --- */
+const KOUMIN_NUM = [
+  {q:'日本の政治では、いくつの政治権力を分立している？', a:'3'},
+  {q:'比例代表制の選挙において、A党、B党、C党がそれぞれ600票、450票、240票を獲得しており、当選者が3人のとき、A党からは何人の当選者が出る？', a:'2'},
+  {q:'比例代表制の選挙において、A党、B党、C党がそれぞれ600票、450票、240票を獲得しており、当選者が3人のとき、B党からは何人の当選者が出る？', a:'1'},
+  {q:'比例代表制の選挙において、A党、B党、C党がそれぞれ600票、450票、240票を獲得しており、当選者が3人のとき、C党からは何人の当選者が出る？', a:'0'},
+  {q:'自由民主党の結党は西暦何年？', a:'1955'},
+  {q:'公明党の結党は西暦何年？', a:'1964'},
+  {q:'政党は、所属国会議員が何人以上で政党交付金の交付対象になる？', a:'5'},
+  {q:'政党は、前回の衆議院、参議院、前々回の参議院の選挙のいずれかで全国得票率が2%以上かつ所属国会議員が何人以上のとき、政党交付金の交付対象になる？', a:'1'},
+  {q:'所属国会議員が1人以上かつ政党は、前回の衆議院、参議院、前々回の参議院の選挙のいずれかで全国得票率が何%以上のとき、政党交付金の交付対象になる？', a:'2'},
+  {q:'ドイツ連邦議会における史上最大の総議席数はいくつ？', a:'736'},
+  {q:'ドイツ連邦共和国基本法において、ドイツ連邦議会における総議席数は何議席と規定されている？', a:'630'},
+  {q:'アメリカ合衆国連邦議会の下院の議席数は何議席？', a:'435'},
+  {q:'アメリカ合衆国連邦議会の上院の議席数は何議席？', a:'100'},
+  {q:'イギリスの庶民院の議席数は何議席？', a:'650'},
+  {q:'自民党が一時期野党になったのは、西暦何年？', a:'1993'},
+  {q:'選挙年齢が18歳に引き下げられたのは西暦何年？', a:'2016'},
+  {q:'日本の国会における衆議院の議員定数はいくつ？', a:'465'},
+  {q:'日本の国会における参議院の議員定数はいくつ？', a:'248'},
+  {q:'衆議院議員の任期は何年？', a:'4'},
+  {q:'参議院議員の任期は何年？', a:'6'},
+  {q:'参議院では、何年おきに半数の改選を行っている？', a:'3'},
+  {q:'衆議院議員への被選挙権は何歳以上に認められている？', a:'25'},
+  {q:'参議院議員への被選挙権は何歳以上に認められている？', a:'30'},
+  {q:'日本では、選挙権は何歳から与えられる？', a:'18'},
+  {q:'衆議院議員選挙において、小選挙区制によって選ばれるのは何議席？', a:'289'},
+  {q:'衆議院議員選挙において、比例代表制によって選ばれるのは何議席？', a:'176'},
+  {q:'1回の参議院議員選挙において、選挙区制によって選ばれるのは何議席？', a:'74'},
+  {q:'1回の参議院議員選挙において、比例代表制によって選ばれるのは何議席？', a:'50'},
+  {q:'衆議院議員選挙における選挙区制では、いくつの選挙区が設けられる？', a:'45'},
+  {q:'日本の国会で条約の承認を行う際に、衆議院の可決した議案を受け取った後、何日以内に議決しないときに衆議院の議決が国会の議決となる？', a:'30'},
+  {q:'日本の国会で内閣総理大臣の指名を行う際に、衆議院が指名の議決をした後、何日以内に議決しない時に衆議院の議決が国会の議決となる？', a:'10'},
+  {q:'通常国会は一年に何回召集される？', a:'1'},
+  {q:'通常国会は毎年何月中に召集される？', a:'1'},
+  {q:'通常国会の会期は何日？', a:'150'},
+  {q:'臨時国会は、いずれかの議院の何分の一以上の要求があった時に召集される？', a:'4'},
+  {q:'特別国会は、衆議院解散後の総選挙の日から何日以内に召集される？', a:'30'},
+  {q:'国会における常任委員会は、両院にそれぞれいくつ常設されている？', a:'17'},
+  {q:'国会における法律制定の際、本会議の定足数は総議員の何分の一以上の出席が必要？', a:'3'},
+  {q:'国会における法律制定の際、委員会の定足数は総議員の何分の一以上の出席が必要？', a:'2'},
+  {q:'衆議院は、解散から何日以内に総選挙を行う？', a:'40'},
+  {q:'衆議院において、任期満了による総選挙の場合、総選挙後何日以内に臨時国会が開かれる？', a:'30'},
+  {q:'消費者庁が設置されたのは西暦何年？', a:'2009'},
+  {q:'最高裁判所は全国に何箇所ある？', a:'1'},
+  {q:'高等裁判所は全国に何箇所ある？', a:'8'},
+  {q:'地方裁判所は全国に何箇所ある？', a:'50'},
+  {q:'家庭裁判所は全国に何箇所ある？', a:'50'},
+  {q:'簡易裁判所は全国に何箇所ある？', a:'438'},
+  {q:'簡易裁判所で扱う民事事件は何万円以下のもの？', a:'140'},
+  {q:'検察審査会は何人で組織される？', a:'11'},
+  {q:'検察審査会で、起訴するべきだと何回議決された際に必ず起訴される？', a:'2'},
+  {q:'刑事事件における財産刑のうち、何万円以上のものを罰金と呼ぶ？', a:'1'},
+  {q:'日本の刑事事件では最大で何日間被疑者を拘束することができる？', a:'23'},
+  {q:'日本の刑事事件では、逮捕から何時間以内に検察官送致を行わなければならない？', a:'48'},
+  {q:'日本の刑事事件では、検察官送致から何時間以内に勾留される？', a:'24'},
+  {q:'日本の刑事事件における起訴は、勾留から何日以内に行われる？', a:'20'},
+  {q:'日本の裁判員制度における裁判員は、一つの裁判につき何人召集される？', a:'6'},
+  {q:'日本の少年法では、何歳以上で実名報道が可能になる？', a:'18'},
+  {q:'日本では、何歳以上の少年が犯罪行為をした時に刑事上の責任に問われる？', a:'14'},
+  {q:'都道府県知事への被選挙権は何歳以上？', a:'30'},
+  {q:'市区町村長への被選挙権は何歳以上？', a:'25'},
+  {q:'地方議会議員への被選挙権は何歳以上？', a:'25'},
+  {q:'地方公共団体に対する、条約の制定・改廃の請求に必要な署名数は有権者の何分の一以上？', a:'50'},
+  {q:'地方公共団体に対する、監査の請求に必要な署名数は有権者の何分の一以上？', a:'50'},
+  {q:'地方公共団体に対する、議会の解散の請求に必要な署名数は有権者の何分の一以上？', a:'3'},
+  {q:'地方公共団体に対する、首長・議員の解職に必要な署名数は有権者の何分の一以上？', a:'3'},
+  {q:'日本の衆議院議員選挙における比例代表制の投票は、いくつの地域ブロックでわけて行われる？', a:'11'}
+];
+
+/* --- 公民_記述式 (44問) --- */
+const KOUMIN_DESC = [
+  {q:'権力分立はなぜ行われる？', a:'権力を互いに抑制させることで政治の行き過ぎを防ぎ、民の人権を守るため。', kw:['権力','抑制','行き過ぎ']},
+  {q:'今日、多くの国で民主主義が採用されるのはなぜ？', a:'個人の尊重に基づいて、一人ひとりの考えが政治の根源となり、人権保障にふさわしいと考えられるから。', kw:['個人','尊重','根源','人権']},
+  {q:'選挙における「一票の格差」とは、どのような問題？', a:'各選挙区の議員一人あたりの有権者数が平等ではない問題。', kw:['選挙区','議員','有権者','平等']},
+  {q:'1945年に有権者の数が増えたのはなぜ？', a:'20歳以上のすべての男女に選挙権が与えられたから。', kw:['20','男女','選挙']},
+  {q:'2012年の総選挙によって、政権はどう変わった？', a:'民主党中心の連立政権から、自民党中心の連立政権に代わった。', kw:['民主党','自民党','連立政権']},
+  {q:'衆議院の優越が認められているのはなぜ？', a:'衆議院には解散があり、任期も短いため、より民意を反映していると考えられるから。', kw:['衆議院','短い','民意']},
+  {q:'日本の国会が二院制を採用しているのはなぜ？', a:'慎重な審議によって、一方の議会の行き過ぎを抑えるため。', kw:['慎重','行き過ぎ']},
+  {q:'国会議員に特権が与えられているのはなぜ？', a:'国民の代表として自由に活動が行えるため。', kw:['国民','自由']},
+  {q:'衆議院の内閣不信任決議や内閣の衆議院解散があるのはなぜ？', a:'国会と内閣が権力を抑制し合うことでバランスを取るため。', kw:['国会','抑制']},
+  {q:'不信任決議が出された内閣は10日以内に何をする必要がある？', a:'衆議院の解散か、総辞職。', kw:['衆議院','総辞職']},
+  {q:'近年、どのような行政を目指す改革が進められてきた？', a:'公務員の数を減らし、行政の効率化を目指す改革。', kw:['公務員','効率']},
+  {q:'裁判所において弁護士はなんのために働いている？', a:'法や裁判の専門知識で、当事者の利益を守るため。', kw:['裁判','利益']},
+  {q:'三審制はなんのために設けられている？', a:'裁判が人々に及ぼす影響は大きいので、慎重に審議を行わなければならないから。', kw:['裁判','慎重']},
+  {q:'最高裁判所が「憲法の番人」と呼ばれるのはなぜ？', a:'法律が憲法に違反していないかの最終的な決定権を持っているから。', kw:['法律','憲法','決定権']},
+  {q:'間接民主制において、物事はどう決める？', a:'選挙で国民に選ばれた代表が決める。', kw:['選挙','国民','代表']},
+  {q:'普通選挙法とはどんな制度？', a:'一定年齢以上の国民全員に選挙権と被選挙権がある制度。', kw:['全員','選挙権']},
+  {q:'議院内閣制とはどんな制度？', a:'内閣が、国会の信任に基づいて成立し、国会に対して連帯的に責任を追う制度。', kw:['内閣','国会','信任','連帯']},
+  {q:'司法権の独立はなんのために保障されている？', a:'公正な裁判を行うため。', kw:['公正','裁判']},
+  {q:'国が事業の民営化を進めるのはなぜ？', a:'公務員の人数を減らし、効率的な組織にするため。', kw:['公務員','効率']},
+  {q:'裁判員制度において、裁判員は何を行う？', a:'重大な刑事裁判の第一審に参加し、話し合って有罪・無罪、有罪の場合は刑罰も決める。', kw:['刑事','一','刑罰']},
+  {q:'地方公共団体は、国と比べてどんな性格の仕事が多い？', a:'住民の生活に身近な仕事が多い。', kw:['住民','身近']},
+  {q:'地方自治が「民主主義の学校」と呼ばれるのはなぜ？', a:'住民が決定や合意に直接参加する経験を積める場だから。', kw:['住民','直接','経験']},
+  {q:'近年、地方分権が進められているのはなぜ？', a:'各地方公共団体が、地域の課題にあった取り組みを行えるようにするため。', kw:['地方公共団体','地域','課題']},
+  {q:'地方公共団体の首長と国の首相の選ばれ方の違いは何？', a:'内閣総理大臣は国会によって間接的に指名されるが、地方公共団体の首長は住民が直接選挙によって選ぶ。', kw:['内閣総理大臣','国会','地方公共団体','首長']},
+  {q:'国が地方交付税交付金を配布するのはなんのため？', a:'地方公共団体間の財政格差を補うため。', kw:['財政','補う']},
+  {q:'国が国庫支出金を配布するのはなんのため？', a:'国が進める事業を推進するため。', kw:['国','推進']},
+  {q:'2000年代から市町村合併が進められたのはなぜ？', a:'各地方公共団体の財政を安定させるため。', kw:['地方公共団体','安定']},
+  {q:'近年、市町村の民生費としての歳出が増えているのはなぜ？', a:'少子高齢化が進み、福祉にかかる費用が増えたため。', kw:['少子高齢','福祉']},
+  {q:'日本の住民投票における課題は何？', a:'投票結果が、地方の行政に対する拘束力を持たないこと。', kw:['投票','行政','拘束']},
+  {q:'地方自治とは、どんな考え方を尊重すること？', a:'住民が自分の意思で地域の課題に取り組む考え方。', kw:['住民','課題']},
+  {q:'住民の政治への関わりにおいて、選挙と直接請求はどう違う？', a:'代表者に任せるのではなく、住民が直接、政治に関わる点。', kw:['住民','政治']},
+  {q:'多くの地方公共団体が情報公開制度を整備しているのはなぜ？', a:'住民が地域の実情を正しく知り、適切に住民参加できるようにするため。', kw:['住民','実情','住民参加']},
+  {q:'近年、多くの国で間接民主制が主流になっているのはなぜ？', a:'社会の規模が拡大し、複雑な対立の調整が困難になると、国民が直接参加することが難しくなるから。', kw:['社会','対立','直接']},
+  {q:'日本の政党政治において、与党と野党はどのように関わる？', a:'与党が政権を担当し、野党が与党の政治を監視する。', kw:['与党','野党','監視']},
+  {q:'2016年、選挙年齢が18歳に引き下げられたのはなぜ？', a:'政治に若い世代の意見を取り入れるため。', kw:['若い']},
+  {q:'参議院の任期が長く設定されているのはなぜ？', a:'目先の世論や短期的な政治判断に左右されず、中長期的な視点で落ち着いて審議を行うため。', kw:['世論','短','中長']},
+  {q:'国会における委員会は、なんのために設けられている？', a:'重要な議決について、各分野ごとに十分に審議するため。', kw:['議決','分野']},
+  {q:'日本の議院内閣制とアメリカの大統領制は、議会と行政の関係性の面でどのように異なる？', a:'議院内閣制では、議会と内閣が密接に結びついているのに対し、大統領制では、議会と大統領が厳格に分離・独立している。', kw:['議院内閣','大統領']},
+  {q:'裁判官の独立とは、どのような制度？', a:'裁判官は、憲法と法律のみによって拘束され、良心に従って裁判を行うという制度。', kw:['裁判官','憲法','良心','裁判']},
+  {q:'国選弁護人は、なんのために設けられる？', a:'被疑者や被告人が、財政的に貧しく、弁護士を雇えない場合にも、その利益を守り、人権の侵害を防ぐため。', kw:['被疑者','弁護士','利益','人権']},
+  {q:'近年、地方公共団体が依存財源を増やすことが難しくなっているのはなぜ？', a:'国の財政赤字が大きくなっているから。', kw:['赤','小']},
+  {q:'小選挙区制は、大選挙区制や比例代表制と比べてどんなメリット・デメリットがある？', a:'安定した政治を作りやすく、民意を組みやすいが、死票が多くなる。', kw:['政治','民意','死票']},
+  {q:'大選挙区制は、小選挙区制や比例代表制と比べてどんなメリット・デメリットがある？', a:'小選挙区制に比べて死票が少なくなり、少数政党もチャンスを得やすいが、政権の不安定さや選挙管理費用の増大を招く。', kw:['死票','少数','政権','増大']},
+  {q:'比例代表制は、小選挙区制や大選挙区制と比べてどんなメリット・デメリットがある？', a:'死票が少なく民意が反映されやすいが、有権者は候補を直接選びにくい。', kw:['死票','民意','候補']}
+];
+
+/* --- 公民_要練習漢字 (30語) --- */
+const KOUMIN_KANJI = [
+  ['衆議院','しゅうぎいん'],['参議院','さんぎいん'],['優越','ゆうえつ'],['逮捕','たいほ'],['免責','めんせき'],
+  ['歳費','さいひ'],['弾劾裁判','だんがいさいばん'],['罷免','ひめん'],['臨時','りんじ'],['召集','しょうしゅう'],
+  ['審議','しんぎ'],['閣僚','かくりょう'],['総辞職','そうじしょく'],['規制緩和','きせいかんわ'],['奉仕者','ほうししゃ'],
+  ['控訴','こうそ'],['上告','じょうこく'],['傍聴','ぼうちょう'],['被告','ひこく'],['警察官','けいさつかん'],
+  ['捜査','そうさ'],['拘禁','こうきん'],['科料','かりょう'],['刑罰','けいばつ'],['執行猶予','しっこうゆうよ'],
+  ['冤罪','えんざい'],['黙秘権','もくひけん'],['合併','がっぺい'],['歳入','さいにゅう'],['歳出','さいしゅつ']
+];
+
+/* --- 技術 (89問) --- */
+const GIJUTSU_QA = [
+  {c:'エネルギー', a:'エネルギー', q:'照明や暖房、移動などのために用いられる機器は、何を利用して仕事をしている？'},
+  {c:'エネルギー', a:'エネルギー変換', q:'エネルギーの形態を用途に応じて変えることをなんという？'},
+  {c:'エネルギー', a:'エネルギー資源', q:'石油、石炭、天然ガスなどの化石燃料、水力、風力、太陽光、地熱などの自然エネルギー、ウランなどの核燃料をまとめてなんという？'},
+  {c:'エネルギー', a:'エネルギー損失', q:'エネルギー変換の際に、使用目的以外に放出されるエネルギーをなんという？'},
+  {c:'エネルギー', a:'エネルギー変換効率', q:'エネルギー変換において、供給されるエネルギーに対して使用目的に利用されるエネルギーが占める割合をパーセンテージで表したものをなんという？'},
+  {c:'発電', a:'水力発電', q:'水の流れや高低差を利用してタービンを回すことで発電機によって発電する、エネルギー変換効率の高い発電方法は何？'},
+  {c:'発電', a:'LNG複合発電', q:'天然ガスを使って、ガスタービンと蒸気タービンを組み合わせて発電する方法は何？'},
+  {c:'発電', a:'火力蒸気発電', q:'火力発電の内、石油、石炭、天然ガスなどを使って蒸気タービンを回して発電する方法は何？'},
+  {c:'発電', a:'ガスタービン発電', q:'火力発電の内、天然ガスや灯油、軽油などの燃料を燃焼によって得た高温高圧のガスでタービンを回し、発電機によって発電する方法は何？'},
+  {c:'発電', a:'原子力発電', q:'核燃料が核分裂する際に出る熱でお湯を沸かし、水蒸気でタービンを回し、発電機によって発電する方法は何？'},
+  {c:'発電', a:'風力発電', q:'風の力でタービンを回し、発電機によって発電する方法は何？'},
+  {c:'発電', a:'太陽光発電', q:'半導体などによる太陽電池に光が当たることで直接発電する方法は何？'},
+  {c:'発電', a:'地熱発電', q:'地下深くのマグマなどによって温められた蒸気や熱水を取り出してタービンを回し、発電機によって発電する方法は何？'},
+  {c:'発電', a:'海洋温度差発電', q:'太陽熱で温まった海の表層部と、深海の冷たい深層水との温度差を利用した再生可能エネルギー発電は何？'},
+  {c:'発電', a:'バイオマス発電', q:'木材や生ごみ、家畜排せつ物などの動植物由来の有機性資源を燃やしたり発酵・ガス化したりして電気をつくる再生可能エネルギー発電は何？'},
+  {c:'電気の基礎', a:'電磁誘導', q:'コイル内の磁場が変化することで電流が流れる現象をなんという？'},
+  {c:'電気の基礎', a:'発電機', q:'電磁誘導を利用して、タービンやエンジンなどの運動エネルギーを電気エネルギーに変換する装置をなんという？'},
+  {c:'電気の基礎', a:'モータ', q:'電磁気力を利用して電気エネルギーを運動エネルギーに変換する装置をなんという?'},
+  {c:'電気の基礎', a:'発電', q:'電気以外のエネルギーを電気エネルギーに変換することをなんという？'},
+  {c:'エネルギー', a:'再生可能エネルギー', q:'自然界において絶えず補充され、枯渇することのないエネルギーを何という？'},
+  {c:'電源', a:'ピーク電源', q:'石油火力や揚水式水力など、発電コストが高く、出力調整が容易な電源をなんと言う？'},
+  {c:'電源', a:'ミドル電源', q:'天然ガス火力やLPガス火力など、発電コストは中くらいで、出力調整が可能な電源をなんという？'},
+  {c:'電源', a:'ベースロード電源', q:'原子力や石炭火力、一般水力や地熱など、発電コストが低く、出力が一定である電源をなんという？'},
+  {c:'発電', a:'コンバインドサイクル発電', q:'火力発電において、ガスタービンから出る排ガスを蒸気タービンに再利用する方法をなんという？'},
+  {c:'エネルギー', a:'電力自由化', q:'電気の小売・発電事業に多様な企業の参入を認め、一般家庭などすべての消費者が電力会社やプランを自由に選べるようにした制度改革は何？'},
+  {c:'エネルギー', a:'エネルギーミックス', q:'発電方法の組み合わせのことをなんという？'},
+  {c:'エネルギー', a:'2030年', q:'日本は、西暦何年までに、火力発電の割合を全体の41%に抑えると定めている？'},
+  {c:'エネルギー', a:'41%', q:'日本は、西暦2030年までに、火力発電の割合を全体の何%に抑えると定めている？'},
+  {c:'資源', a:'タイトオイル', q:'低浸透性の岩盤から採れる原油の総称は何？'},
+  {c:'資源', a:'シェールガス', q:'低浸透性の岩盤の内、頁岩層に含まれる天然ガスを何という？'},
+  {c:'電池', a:'一次電池', q:'放電し切ると充電して再使用できない化学電池をなんという？'},
+  {c:'電池', a:'二次電池', q:'放電しきっても充電して再使用できる化学電池をなんという？'},
+  {c:'電気の基礎', a:'ACアダプタ', q:'交流100Vの電流を直流5-12Vなどに変換する電子部品は何？'},
+  {c:'電気の基礎', a:'100V, 200V', q:'一般的な家庭のコンセントの電圧はおよそ何Vや何V？'},
+  {c:'電気の基礎', a:'直流', q:'時間経過によって電流の向きが変わらない電気の流れをなんという？'},
+  {c:'電気の基礎', a:'交流', q:'電流の向きと大きさが時間経過によって周期的に変化する電気の流れをなんという？'},
+  {c:'電気の基礎', a:'AC', q:'Alternating Currentの頭文字を取って交流を表す略称は何？'},
+  {c:'電気の基礎', a:'DC', q:'Direct Currentの頭文字を取って直流を表す略称は何？'},
+  {c:'電池', a:'1.5V', q:'一般的な乾電池の電圧の大きさはおよそ何V？'},
+  {c:'周波数', a:'50Hz', q:'東日本で用いられる交流電源の周波数は何Hz？'},
+  {c:'周波数', a:'60Hz', q:'西日本で用いられる交流電源の周波数は何Hz？'},
+  {c:'周波数', a:'東日本', q:'日本で、交流電源の周波数に50Hzを採用しているのはどこ？'},
+  {c:'周波数', a:'西日本', q:'日本で、交流電源の周波数に60Hzを採用しているのはどこ？'},
+  {c:'周波数', a:'ドイツ', q:'東日本では、明治時代にどこの国の発電機が導入されたことから交流電源に50Hzが採用されている？'},
+  {c:'周波数', a:'アメリカ', q:'西日本では、明治時代にどこの国の発電機が導入されたことから交流電源に60Hzが採用されている？'},
+  {c:'送配電', a:'送電', q:'発電所で作られた交流の電気を、配電用変電所まで送ることをなんという？'},
+  {c:'送配電', a:'配電', q:'発電所で作られた交流の電気を、配電用変電所から家庭や工場などに送ることをなんという？'},
+  {c:'送配電', a:'需要', q:'電力供給ネットワークにおいて、家庭や工場などの電力消費量をなんという？'},
+  {c:'変電所', a:'変電所', q:'発電所で作られた交流の電気を、変圧、調性、分配する施設は何？'},
+  {c:'送配電', a:'発電所', q:'様々なエネルギーを電気に変換して送り出す施設は何？'},
+  {c:'変電所', a:'超高圧変電所', q:'発電所から送られてくる275,000V-500,000Vの電力を一次変電所に適した電圧へ降圧、分配する施設は何？'},
+  {c:'変電所', a:'一次変電所', q:'超高圧変電所から送られてくる154,000-187,000Vの電力を中間変電所に適した電圧へ降圧、分配する施設は何？'},
+  {c:'変電所', a:'中間変電所', q:'一次変電所から送られてくる66,000-77,000Vの電力を配電用変電所などに適した電圧へ降圧、分配する施設は何？'},
+  {c:'変電所', a:'配電用変電所', q:'中間変電所から送られてくる22,000-77,00Vの電力を配電線や柱上変圧器に適した電圧へ降圧、分配する施設は何？'},
+  {c:'変電所', a:'柱上変圧器', q:'配電用変電所などから高圧配電線を通ってくるおよそ6,600Vの電力を家庭などに適した電圧に降圧する装置は何？'},
+  {c:'変電所', a:'275,000-500,000V', q:'超高圧変電所で扱うのは、何Vから何Vの電力？'},
+  {c:'変電所', a:'154,000-187,000V', q:'一次変電所で扱うのは、何Vから何Vの電力？'},
+  {c:'変電所', a:'66,000-77,000V', q:'中間変電所で扱うのは、何Vから何Vの電力？'},
+  {c:'変電所', a:'22,000-77,000V', q:'配電用変電所で扱うのは、何Vから何Vの電力？'},
+  {c:'変電所', a:'6,600V', q:'日本の一般的な高圧配電線が扱うのは何Vの電力？'},
+  {c:'電気回路', a:'導線', q:'電気回路の構成要素の一つで、電流の通り道となるものは何？'},
+  {c:'電気回路', a:'電源', q:'電気回路の構成要素の一つで、電流を送る役割を果たす部分は何？'},
+  {c:'電気回路', a:'負荷', q:'電気回路の構成要素の一つで、電流の働きで仕事をする部分をなんという？'},
+  {c:'電気回路', a:'電気回路', q:'電源、導線、負荷によって構成され、電気機器に組み込まれているのは何？'},
+  {c:'電気回路', a:'日本産業規格(JIS)', q:'日本で使われる電気用図記号を定めている機関は何？'},
+  {c:'電気回路', a:'電気用図記号', q:'日本ではJISによって定められる、電気回路図や配線図、設備図面で機器・素子・機能を表す標準化された図記号をなんという？'},
+  {c:'電気回路', a:'回路図', q:'電気用図記号を用いて、電気回路や電子回路などの部品と配線のつながりを記号で表した図面をなんという？'},
+  {c:'安全', a:'漏電', q:'感電や火災の原因にもなる、絶縁不良により、回路以外に電流が流れることをなんという？'},
+  {c:'安全', a:'感電', q:'人体内に電気が流れてショックを受けることをなんという？'},
+  {c:'安全', a:'ショート（短絡）', q:'誤った配線や故障などが原因で、電圧の異なる二つの電線が接触するか、2線間の負荷の抵抗が異常に低下することによって、電線に過大な電流が流れることをなんという？'},
+  {c:'安全', a:'ブレーカ（遮断器）', q:'ショートを未然に防ぐために、回路を自動的に遮断する装置は何？'},
+  {c:'安全', a:'アース線', q:'地中に埋まった銅板などに接続されている電線をなんという？'},
+  {c:'安全', a:'接地', q:'電気機器にアース線を接続することをなんという？'},
+  {c:'送配電', a:'単相３線式', q:'一般的な家庭で多く用いられる、電圧線二本と中性線一本の計三本によって100Vと200Vの両方の交流電力を供給する低圧配電方式は何？'},
+  {c:'安全', a:'電流制限器', q:'ブレーカに内蔵されており、契約容量を超える電流が流れた際に電気の供給を自動的に遮断し、使用量を制限する装置は何？'},
+  {c:'安全', a:'漏電遮断器', q:'ブレーカに内蔵されており、漏電や地絡を検知して電気回路を遮断し、感電や電気火災を防ぐ安全装置は何？'},
+  {c:'安全', a:'配線用遮断器', q:'ブレーカに内蔵されており、過負荷や短絡による過電流が発生した際に自動で電路を遮断し、電線や接続機器を保護する安全装置は何？'},
+  {c:'安全', a:'トラッキング現象', q:'電源プラグとコンセントの隙間に溜まった埃が空気中の湿気を吸い込むことで漏電・発火する現象は何？'},
+  {c:'規格', a:'定格', q:'電気機器を安全かつ正常に使うために決められた使用限度をなんという？'},
+  {c:'規格', a:'定格値', q:'電気部品を安全に使用できる電流や電圧の限度の値をなんという？'},
+  {c:'規格', a:'定格電流', q:'電気部品を安全かつ正常に使うために、流してもよい電流をなんという？'},
+  {c:'規格', a:'定格電圧', q:'電気部品を安全かつ正常に使うために、加えてもいい電圧をなんという？'},
+  {c:'規格', a:'特定電気用品', q:'構造や使用方法、使用状況が不適切であると、危険または障害が発生するおそれの多い電気用品をなんという？'},
+  {c:'規格', a:'116品目', q:'電気用品安全法によって、何品目の電気用品が特定電気用品に定められている？'},
+  {c:'規格', a:'341品目', q:'電気用品安全法によって、何品目の電気用品が特定電気用品以外として定められている？'},
+  {c:'安全', a:'ヒューズ', q:'電気機器を短絡や過負荷などから守るために、定められた電流値や温度になると電流を流さなくなる電子部品をなんという？'},
+  {c:'安全', a:'テーブルタップ', q:'コンセントから離れた場所や複数の機器へ電力を供給するための電源タップ・延長コードは何？'},
+  {c:'規格', a:'製品評価技術基盤機構（NITE）', q:'2001年に創立し、製品安全や化学物質管理、バイオテクノロジーなどの分野で技術評価や法令執行支援を行う経済産業省所管の独立行政法人は何？'},
+  {c:'安全', a:'たこ足配線', q:'1つの壁コンセントに電源タップや延長コードを複数つなぐなどして、多数の電気機器を接続する配線方法をなんという？'}
+];
+
+/* --- 特定電気用品 (116品目) --- */
+const SPECIFIC_ITEMS = [
+'ゴム絶縁電線','ケーブル（導体の公称断面積が22㎟以下）','単心ゴムコード','より合わせゴムコード','袋打ちゴムコード','丸打ちゴムコード','その他のゴムコード','キャブタイヤコード','ゴムキャブタイヤケーブル','ビニルキャブタイヤケーブル',
+'合成樹脂絶縁電線','ケーブル（導体の公称断面積が22㎟以下）','単心ビニルコード','単心ポリエチレンコード','単心ポリオレフィンコード','より合わせビニルコード','袋打ちビニルコード','丸打ちビニルコード','その他のビニルコード','その他のポリエチレンコード',
+'その他のポリオレフィンコード','キャブタイヤコード','金糸コード','ビニルキャブタイヤケーブル','耐燃性ポリオレフィンキャブタイヤケーブル','温度ヒューズ','つめ付ヒューズ','管形ヒューズ','その他の包装ヒューズ','タンブラースイッチ',
+'中間スイッチ','タイムスイッチ','ロータリースイッチ','押しボタンスイッチ','プルスイッチ','ペンダントスイッチ','街灯スイッチ','光電式自動点滅器','その他の点滅器','箱開閉器',
+'フロートスイッチ','圧力スイッチ','ミシン用コントローラー','配線用遮断器','漏電遮断器','カットアウト','差込みプラグ','コンセント','マルチタップ','コードコネクターボディ',
+'アイロンプラグ','器具用差込みプラグ','アダプター','コードリール','延長コードセット','その他の差込み接続器','ランプレセプタクル','セパラブルプラグボディ','その他のねじ込み接続器','蛍光灯用ソケット',
+'蛍光灯用スターターソケット','分岐ソケット','キーレスソケット','防水ソケット','キーソケット','プルソケット','ボタンソケット','その他のソケット','ねじ込みローゼット','引掛けローゼット',
+'その他のローゼット','ジョイントボックス','アンペア制用電流制限器','定額制用電流制限器','おもちゃ用変圧器','その他の家庭機器用変圧器','電子応用機械器具用変圧器','蛍光灯用安定器','水銀灯用安定器その他の高圧放電灯用安定器','オゾン発生器用安定器',
+'電気便座','電気温蔵庫','水道凍結防止器','ガラス曇り防止器','その他の凍結又は凝結防止用電熱器具','スチームバス用電熱器','電気サウナバス','サウナバス用電熱器','観賞魚用ヒーター','観賞植物用ヒーター',
+'電熱式おもちゃ','電気温水器','電熱式吸入器','家庭用温熱治療器','電気スチームバス','電気ポンプ','電気井戸ポンプ','冷蔵用ショーケース','冷凍用ショーケース','アイスクリームフリーザー',
+'ディスポーザー','電気マッサージ器','自動洗浄乾燥式便器','自動販売機','浴槽用電気気泡発生器','観賞魚用電気気泡発生器','その他の電気気泡発生器','電動式おもちゃ','電気乗物','その他の電動力応用遊戯器具',
+'高周波脱毛器','磁気治療器','電撃殺虫器','電気浴器用電源装置','直流電源装置','携帯発電機'
+];
+
+/* --- 非特定電気用品 --- */
+const NON_SPECIFIC_ITEMS = [
+'ケーブル（導体の公称断面積が22㎟を超えるもの）','蛍光灯電線','ケーブル（導体の公称断面積が22㎟を超えるもの）','金属製電線管','一種金属製可撓電線管','二種金属製可撓電線管','その他の金属製可撓電線管','金属製ノーマルベンド','金属製ティ','金属製キャップ',
+'金属製ボックス','その他の電線管類又は化撓電線管の金属製附属品','合成樹脂性電線管','CD管','合成樹脂等のエルボー','合成樹脂等のボックス','合成樹脂等のブッシング','その他の電線管類又は化撓電線管の合成樹脂製附属品','筒型ヒューズ','リモートコントロールリレー',
+'カバー付きナイフスイッチ','電磁開閉器','ライティングダクト用カップリング','ライティングダクト用ティ','ライティングダクト用フィードインボックス','ライティングダクト用プラグ','その他のライティングダクト付属品及びライティングダクト用接続器','ベル用変圧器','リモートコントロールリレー用変圧器','燃焼器具用変圧器',
+'ナトリウム灯用安定器','反発始動誘導電動機','コンデンサー始動誘導電動機','整流子電動機','その他の単相電動機','電気足温器','電気ひざ掛け','電気カーペット','電気毛布','電気いすカバー',
+'電気こたつ','電気火鉢','電気ストーブ','電気魚焼き器','電気レンジ','電気ソーセージ焼き器','電気タコ焼き器','電気フライパン','電気ジャー','電気フライヤー',
+'電気保温盆','電気牛乳沸器','電気コーヒー沸器','電気酒かん器','電気蒸し器','その他の調理用電熱器具','電気髪ごて','毛髪加湿器','電熱ナイフ','電気焼成炉',
+'こて加熱器','タオル蒸し器','湿潤器','投込み湯沸器','現像恒温器','電熱シート','電気乾燥機','電気育苗器','電気育すう器','電気裁縫ごて',
+'電気香炉','電気温きゅう器','ベルトコンベア','電気冷凍庫','電気冷水器','電動ミシン','電気鉛筆削機','電気はさみ','電気草刈機','電気芝刈機',
+'電気もみすり機','電気縄ない機','洗卵機','昆布加工機','ジューサー','フッドミキサー','電気もちつき機','電気缶切り機','電気肉切り機','電気かつお節削機',
+'電気洗米機','電気食器洗機','ほうじ茶機','おしぼ包装機','電気置時計','自動印画定着器','謄写機','あて名印刷機','タイムスタンプ','帳票分類機',
+'電動断裁機','紙とじ機','番号機','硬貨計数機','ラベルタグ機械','洗濯物仕上機械','おしぼり巻機','両替機','電気歯ブラシ','毛髪乾燥機',
+'電気バリカン','その他の理容用電動力応用機械器具','サーキュレーター','送風機','電気冷風機','ファンコイルユニット','温風暖房機','電気加湿機','電気除臭機','電気掃除機',
+'電気黒板ふきクリーナー','電気床磨き機','運動用具又は娯楽用具の洗浄機','電気脱水機','電気楽器','ベル','チャイム','電気グラインダー','電気かんな','電気スクリュードライバー',
+'電気ポリッシャー','電気ハンドシャー','電気角のみ機','電気スケーリングマシン','電気ナットランナー','その他の電動工具','電気噴霧機','指圧代用機','電気遊戯盤','写真焼付器',
+'スライド映写機','反射投影機','写真引伸機','エレクトロニックフラッシュ','蛍光ランプ','電気スタンド','ハンドランプ','装飾用電灯器具','その他の放電灯器具','広告灯',
+'電気消毒器（殺菌灯）','充電式携帯電灯','電子時計','電子式金銭登録機','インターホン','ラジオ受信器','レコードプレーヤー','その他の音響機器','消磁器','テレビジョン受信機用ブースター',
+'電子レンジ','超音波加湿機','電子応用遊戯器具','家庭用超音波治療器','電灯付家具','その他の電気機械器具付家具','電気ペンシル','防犯警報器','雑音防止器','家庭用電位治療器',
+'電気さく用電源装置','リチウムイオン蓄電池'
+];
+
+const DENKI_ITEMS = [
+  ...SPECIFIC_ITEMS.map(n => ({name:n, type:'specific'})),
+  ...NON_SPECIFIC_ITEMS.map(n => ({name:n, type:'non-specific'}))
+];
+
+/* --- 家庭 (78問) --- */
+const KATEI_QA = [
+  {c:'発達段階', a:'乳児期', q:'出生から一歳になるまでの期間をなんという？'},
+  {c:'発達段階', a:'幼児期', q:'一歳から小学校入学までの期間をなんという？'},
+  {c:'発達段階', a:'児童期', q:'小学校入学から卒業までの期間をなんという？'},
+  {c:'個人差・運動', a:'個性', q:'一人ひとりの幼児がもつその子ならではの性格、気質、興味・関心のちがいや特徴をなんという？'},
+  {c:'個人差・運動', a:'個人差', q:'幼児一人ひとりは、発達の速さや得意なこと、興味・関心などの違いである何をもっている？'},
+  {c:'発達段階', a:'方向と順序', q:'幼児の運動機能の発達には、一定の”何”と”何”がある？'},
+  {c:'個人差・運動', a:'全身の運動機能', q:'「はいはいをする」「一人で歩く」「走る、 跳ぶ」「スキップする」のように、体の発達に伴ってだんだんできるようになる機能をなんという？'},
+  {c:'個人差・運動', a:'手先の運動機能', q:'「物をつかむ」「クレヨンを使う」「はさみを使う」「鉛筆を使う」のように、成長に伴ってだんだん細かく正確になっていく機能をなんという？'},
+  {c:'生理・発育', a:'生理的機能', q:'呼吸数や脈拍数、体温調節や睡眠といった、体内で生命を保つために働く機能をなんという？'},
+  {c:'心・情緒', a:'自立', q:'幼児の心の発達において、自分の力で生活したり、自分で考えて判断・行動することをなんという？'},
+  {c:'心・情緒', a:'自律', q:'幼児の心の発達において、場面に応じて自分の感情や行動をコントロールすることをなんという？'},
+  {c:'心・情緒', a:'自立心', q:'幼児の心の発達において、心を軸として芽生える、自分の力で生活したり、自分で考えて判断・行動しようとする心や意欲をなんという？'},
+  {c:'心・情緒', a:'自律心', q:'幼児の心の発達において、心を軸として芽生える、場面に応じて自分の感情や行動をコントロールする心をなんという？'},
+  {c:'心・情緒', a:'言葉', q:'幼児期に発達する心の要素のうち、物事を考え、自分の思いを表現し、コミュニケーションを取る手段であるものは何？'},
+  {c:'心・情緒', a:'認知', q:'幼児期に発達する心の要素のうち、ものの捉え方のことであるものは何？'},
+  {c:'心・情緒', a:'情緒', q:'幼児期に発達する心の要素のうち、喜び、悲しみ、恐れ、怒り、心配、嫉妬、羞恥などの心の動きであるものは何？'},
+  {c:'心・情緒', a:'社会性', q:'幼児期に発達する心の要素のうち、人に対して示す様々な反応や働きかけのことであるものは何？'},
+  {c:'発達段階', a:'第１次反抗期', q:'「イヤイヤ期」の通称を持つ、幼児期に「自分でやりたい」という自我の芽生えと「うまくできない・言葉にできない」もどかしさから、拒否や自己主張が強まる成長の時期をなんという？'},
+  {c:'生活・遊び', a:'遊び', q:'幼児が一日の中心とし、これを通して様々なことを学ぶ活動は何？'},
+  {c:'生活・遊び', a:'間食', q:'幼児が、三食で不足してしまう栄養素を補給するために食べるもの、或はその食事行為をなんという？'},
+  {c:'生活・遊び', a:'基本的生活習慣', q:'生きていくうえで必要な、毎日繰り返し行われている生活習慣をなんという？'},
+  {c:'生活・遊び', a:'社会的生活習慣', q:'社会的存在として、約束やマナーに即して毎日繰り返し行われている生活習慣をなんという？'},
+  {c:'権利', a:'子どもの権利条約', q:'児童の人権に関して、国際連盟で採択された条約は何？'},
+  {c:'権利', a:'生きる権利', q:'子どもの権利条約において、防げる病気で命を奪われないことや、病気や怪我をしたら治療を受けられることなどをふくむ権利をなんという？'},
+  {c:'権利', a:'育つ権利', q:'子どもの権利条約において、教育を受け、休む・遊ぶことができることや、思想の自由が守られ、自分らしく育つことができることなどをふくむ権利をなんという？'},
+  {c:'権利', a:'守られる権利', q:'子どもの権利条約において、少数民族や障害のある子どもは特に、あらゆる虐待や搾取から守られることなどをふくむ権利をなんという？'},
+  {c:'権利', a:'参加する権利', q:'自由に意見を著したり、集まってグループを作ったり、自由な活動を行えることなどをふくむ権利をなんという？'},
+  {c:'生活・遊び', a:'おもちゃ', q:'幼児の興味や好奇心を満たし、イメージを広げるなど、幼児の遊びを豊かにするものは何？'},
+  {c:'言葉', a:'喃語', q:'赤ちゃんが意味のある言葉を話す前の段階で発する、子音と母音を組み合わせた発声をなんという？'},
+  {c:'心・情緒', a:'興奮', q:'幼児の情緒の発達において、新生児の頃から持っている情緒は何？'},
+  {c:'心・情緒', a:'快/不快', q:'幼児の情緒の発達において、0歳3ヶ月ごろに興奮から分化する情緒は”何”と”何”？'},
+  {c:'心・情緒', a:'怒り/恐れ/嫌い', q:'幼児の情緒の発達において、0歳6ヶ月ごろに不快から分化する情緒は”何”と”何”と”何”？'},
+  {c:'心・情緒', a:'愛情/得意', q:'幼児の情緒の発達において、1歳0ヶ月ごろに快から分化する情緒は”何”と”何”？'},
+  {c:'心・情緒', a:'嫉妬', q:'幼児の情緒の発達において、1歳6ヶ月ごろに不快から分化する情緒は”何”？'},
+  {c:'心・情緒', a:'子どもへの愛情/大人への愛情', q:'幼児の情緒の発達において、1歳6ヶ月ごろに快から分化する情緒は”何”と”何”？'},
+  {c:'心・情緒', a:'喜び', q:'幼児の情緒の発達において、2歳0ヶ月ごろに快から分化する情緒は”何”？'},
+  {c:'人格・神経', a:'情緒の発達と安定', q:'幼児の人格形成において、最初に発達する要素は何？'},
+  {c:'人格・神経', a:'自主性', q:'幼児の人格形成において、情緒の次に発達する要素は何？'},
+  {c:'人格・神経', a:'適応能力', q:'幼児の人格形成において、自主性の次に発達する要素は何？'},
+  {c:'人格・神経', a:'知的発達', q:'幼児の人格形成において、適応能力の次、最後に発達する要素は何？'},
+  {c:'人格・神経', a:'頭', q:'幼児の神経系の発達順序において、最初に発達する部位は何？'},
+  {c:'人格・神経', a:'胴体', q:'幼児の神経系の発達順序において、頭の次に発達する部位は何？'},
+  {c:'人格・神経', a:'腕', q:'幼児の神経系の発達順序において、胴体の次に発達する上半身の部位は何？'},
+  {c:'人格・神経', a:'腰', q:'幼児の神経系の発達順序において、胴体の次に発達する下半身の部位は何？'},
+  {c:'人格・神経', a:'手', q:'幼児の神経系の発達順序において、腕や腰の次に発達する発達する上半身の部位は何？'},
+  {c:'人格・神経', a:'脚', q:'幼児の神経系の発達順序において、腕や腰の次に発達する下半身の部位は何？'},
+  {c:'人格・神経', a:'足', q:'幼児の神経系の発達順序において、手や脚の次に発達する下半身の部位は何？'},
+  {c:'人格・神経', a:'指', q:'幼児の神経系の発達順序において、最後に発達する部位は何？'},
+  {c:'発達段階', a:'リンパ型', q:'体の発達において、10-12歳で大人の200%近くなるものは何型？'},
+  {c:'発達段階', a:'神経型', q:'体の発達において、第一次成長期に大きく成長するものは何型？'},
+  {c:'発達段階', a:'一般型', q:'体の発達において、比較的一定の割合で、なだらかに成長するものは何型？'},
+  {c:'発達段階', a:'生殖型', q:'幼児の体の発達において、思春期頃から急激に成長するものは何型？'},
+  {c:'生活・遊び', a:'伝承遊び', q:'昔から年長児から年少児へ、大人から子供へと伝わってきた遊びをなんという？'},
+  {c:'生理・発育', a:'50', q:'人間が生まれたときの平均的な身長は何cm？'},
+  {c:'生理・発育', a:'75', q:'人間の1歳児の平均的な身長は何cm？'},
+  {c:'生理・発育', a:'100', q:'人間の4歳児の平均的な身長は何cm？'},
+  {c:'生理・発育', a:'3', q:'人間が生まれたときの平均的な体重は何kg？'},
+  {c:'生理・発育', a:'9', q:'人間の1歳児の平均的な体重は何kg？'},
+  {c:'生理・発育', a:'15', q:'人間の4歳児の平均的な体重は何kg？'},
+  {c:'生理・発育', a:'30-40', q:'人間の1歳児の平均的な呼吸数は何から何 回/分？'},
+  {c:'生理・発育', a:'25-30', q:'人間の4歳児の平均的な呼吸数は何から何 回/分？'},
+  {c:'生理・発育', a:'120-140', q:'人間の1歳児の平均的な脈拍数は何から何 回/分？'},
+  {c:'生理・発育', a:'90-120', q:'人間の4歳児の平均的な脈拍数は何から何 回/分？'},
+  {c:'生理・発育', a:'12-16', q:'人間の1歳児の平均的な睡眠時間は何から何時間？'},
+  {c:'生理・発育', a:'10-12', q:'人間の4歳児の平均的な睡眠時間は何から何時間？'},
+  {c:'発達段階', a:'2', q:'幼児の自我が芽生え始めるのはおよそ何歳？'},
+  {c:'言葉', a:'0', q:'幼児が喃語を話し始めるのはおよそ何歳？'},
+  {c:'言葉', a:'1', q:'幼児が一語文を話し始めるのはおよそ何歳？'},
+  {c:'言葉', a:'2', q:'幼児が二語文を話し始めるのはおよそ何歳？'},
+  {c:'言葉', a:'3', q:'幼児が三語文を話し始めるのはおよそ何歳？'},
+  {c:'言葉', a:'4', q:'幼児が大人と同じように話し始めるのはおよそ何歳？'},
+  {c:'心・情緒', a:'5', q:'幼児の情緒の発達において、情緒が大人と同じ分化を見るのは何歳ごろ？'},
+  {c:'感覚', a:'1', q:'赤ちゃんが物の形を認識できるようになるのは、生後何ヶ月？'},
+  {c:'感覚', a:'2', q:'赤ちゃんが物の色を認識できるようになるのは、生後何ヶ月？'},
+  {c:'感覚', a:'4', q:'赤ちゃんが動くものを追って目を動かせるようになるのは、生後何ヶ月？'},
+  {c:'感覚', a:'3', q:'多くの幼児が視力1.0見えるようになるのは、何歳？'},
+  {c:'感覚', a:'6', q:'多くの幼児が大人と同じ視力を持つようになるのは、何歳？'},
+  {c:'生理・発育', a:'50', q:'成人の胃の容量1,500mLに対して、幼児の胃の容量は何mL？'}
+];
+
+/* --- 英語_Recitation_Test (16問) --- */
+const ENGLISH_QA = [
+  {q:'生まれる  be (    )', a:'born'},
+  {q:'これは、私がインターネットで見つけた作文です。', a:"This is a picture which(that) I found on the internet."},
+  {q:'彼はインドの人がおおいに尊敬している指導者です。', a:"He's a leader whom Indian people respect greatly."},
+  {q:'独立', a:'independence'},
+  {q:'Gandhiは多くの人々に影響を与えてきた男性です。', a:"Gandhi is a man who has influenced a lot of people."},
+  {q:'彼はいまだに人権のために闘う人々に尊敬されています。', a:"He's still respected by people who(that) fight for human rights."},
+  {q:'効果的な', a:'effective'},
+  {q:'生産する', a:'produce'},
+  {q:'イギリス人はインド人に対してさらに不公平な法律を作りました。', a:'The British made a law that was even more unfair to Indian people.'},
+  {q:'非暴力の抗議運動はGandhiが残した遺産です。', a:'Non-violent protest is the legacy that Gandhi left.'},
+  {q:'寄付する', a:'donate'},
+  {q:'私が学校に行けたらいいのに(現実は行けない)。', a:'I wish I could go to school.'},
+  {q:'私が猫だったらいいのに(現実は猫ではない)。', a:'I wish I were a cat.'},
+  {q:'もしあなたが勉強しないなら、読んだり書いたりできません。', a:"If you didn't study, you couldn't read or write."},
+  {q:'私たちが毎日目にする多くのものは海外から来ています。', a:'Many things that we see every day come from overseas.'},
+  {q:'電子機器は例外ではありません。', a:'Electronic devices are no exception.'}
+];
+
+/* --- 国語漢字 --- */
+const READ_CARDS = [
+  ['脳裏','のうり'],['股','また'],['艶','つや'],['溺愛','できあい'],['籠','かご'],['頬骨','ほおぼね'],
+  ['唇','くちびる'],['蔑む','さげすむ'],['嘲る','あざける'],['財布','さいふ'],['腫れる','はれる'],['香炉','こうろ'],
+  ['薄墨色','うすずみいろ'],['鶏','にわとり'],['名残惜しい','なごりおしい'],['魂','たましい'],['所望する','しょもうする'],
+  ['刹那的','せつなてき'],['陶冶する','とうやする'],['不遜','ふそん'],['順風満帆','じゅんぷうまんぱん'],
+  ['一朝一夕','いっちょういっせき'],['朝三暮四','ちょうさんぼし'],['泰然自若','たいぜんじじゃく'],['換骨奪胎','かんこつだったい'],
+  ['唯我独尊','ゆいがどくそん'],['老若男女','ろうにゃくなんにょ'],['時期尚早','じきしょうそう'],
+  ['情状酌量','じょうじょうしゃくりょう'],['項目','こうもく'],['お菓子','おかし'],['頑張る','がんばる'],['隅','すみ'],
+  ['要塞','ようさい'],['購入','こうにゅう'],['一杯','いっぱい'],['紳士的','しんしてき'],['釣る','つる'],['唯一','ゆいいつ'],
+  ['窒素','ちっそ'],['廃材','はいざい'],['了解','りょうかい'],['枕','まくら'],['采配','さいはい'],['歓迎','かんげい'],
+  ['海峡','かいきょう'],['屯田兵','とんでんへい'],['開拓','かいたく'],['缶詰','かんづめ'],['酪農','らくのう'],
+  ['尽くす','つくす'],['原稿','げんこう'],['放棄する','ほうき'],['湧く','わく'],['沈殿','ちんでん'],['語彙','ごい'],['鬼','おに'],
+  ['穏やか','おだ'],['和らぐ','やわ'],['儒教','じゅきょう'],['帝国','ていこく'],['脱臼','だっきゅう'],['脱却','だっきゃく'],
+  ['倫理','りんり'],['詐欺','さぎ'],['肩','かた']
+];
+
+const WRITE_CARDS = [
+  ['しんせき','親戚'],['こんぺき','紺碧'],['ぎんみする','吟味する'],['人をやとう','雇う'],['へいで囲む','塀'],
+  ['おくりもの','贈り物'],['びんぼう','貧乏'],['へだてる','隔てる'],['きょうさく','凶作'],['いそがしい','忙しい'],
+  ['さくを立てる','柵'],['まひする','麻痺'],['ぐうぞうすうはい','偶像崇拝'],['言ってもせんない','栓'],
+  ['かんこんそうさい','冠婚葬祭'],['がしんしょうたん','臥薪嘗胆'],['ごえつどうしゅう','呉越同舟'],
+  ['じゅんぷうまんぱん','順風満帆'],['しんぼうえんりょ','深謀遠慮'],['こうがんむち','厚顔無恥'],['びじれいく','美辞麗句'],
+  ['しんしょうぼうだい','針小棒大'],['ないゆうがいかん','内憂外患'],['せいこううどく','晴耕雨読'],
+  ['せきにんてんか','責任転嫁'],['しょうしんしょうめい','正真正銘'],['かんぜんちょうあく','勧善懲悪'],
+  ['せいろうびょうし','生老病死'],['ここんとうざい','古今東西'],['わこんようさい','和魂洋才'],['じゆうほんぽう','自由奔放'],
+  ['かんさんとした','閑散'],['きばせん','騎馬戦'],['ごうか','豪華'],['喉がかわく','渇く'],['きゅうけい','休憩'],
+  ['いじん','偉人'],['かいどう','街道'],['ろうか','廊下'],['げっぷで支払う','月賦'],['警察のかんさつかん','監察'],
+  ['かぎ','鍵'],['いす','椅子'],['ひふ','皮膚'],['無とんちゃく','頓着'],['髪をゆう','結う'],['ゆいごん','遺言'],
+  ['だいたん','大胆'],['ふくろから出す','袋'],['道路のほそう','舗装'],['肩からさげる','提げる'],['はなぞの','花園'],
+  ['やっかい','厄介'],['しっぽ','尻尾'],['灯台もと暗し','下'],['おしり','お尻'],['いどむ','挑む'],['教育ちょくご','勅語'],
+  ['じゅうそう','重曹'],['ねんざ','捻挫'],['つなみ','津波'],['土地のあたい','値い'],['けいひん工業地帯','京浜'],
+  ['丁寧にあやまる','謝る'],['めいわく','迷惑'],['しかる','叱る'],['げり','下痢'],['くさい','臭い'],
+  ['せんざい意識','潜在'],['かえりみる','省みる'],['胃かいよう','潰瘍'],['女ぼう','房'],['こきん和歌集','古今'],['おのれ','己'],
+  ['ほどこす','施す'],['こうしと弟子たち','孔子'],['ちつじょ','秩序'],['せいきゅう','請求'],['ばいしょう','賠償'],
+  ['心筋こうそく','梗塞'],['そしょう','訴訟'],['蚕のまゆ','繭'],['名誉きそん','毀損'],['ざいばつ','財閥'],['図形のそうじ','相似']
+];
+
+/* =========================================================
+   Navigation & State
+   ========================================================= */
+let nav = [{id:0, screen:'home', params:{}, title:'全体ホーム', home:'home'}];
+let navCounter = 0;
+let keyHandler = null;
+let quizState = null;
+let timerInterval = null;
+let quizStart = 0;
+
+function current() { return nav[nav.length - 1]; }
+function goTo(screen, params, title, home) {
+  nav.push({id: ++navCounter, screen, params: params || {}, title, home: home || 'home'});
+  render();
+}
+function replaceNav(screen, params, title, home) {
+  const cur = current();
+  nav[nav.length - 1] = {id: cur.id, screen, params: params || {}, title, home: home || cur.home};
+  render();
+}
+function goBack() {
+  if (nav.length > 1) { nav.pop(); render(); }
+}
+function goHome() {
+  nav = [{id:0, screen:'home', params:{}, title:'全体ホーム', home:'home'}];
+  render();
+}
+let stepTimer = null;
+function stopTimer() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  if (stepTimer) { clearTimeout(stepTimer); stepTimer = null; }
+}
+function startTimer() {
+  stopTimer();
+  quizStart = Date.now();
+  timerInterval = setInterval(() => {
+    const el = document.getElementById('quizTimer');
+    if (el) el.textContent = fmtTime(Math.floor((Date.now() - quizStart) / 1000));
+    else stopTimer();
+  }, 250);
+}
+function elapsedSec() { return Math.floor((Date.now() - quizStart) / 1000); }
+
+/* =========================================================
+   Header
+   ========================================================= */
+function updateHeader() {
+  const bc = document.getElementById('breadcrumb');
+  bc.innerHTML = nav.map((n, i) => {
+    const cls = i === nav.length - 1 ? 'crumb current' : 'crumb';
+    return `<span class="${cls}">${esc(n.title)}</span>`;
+  }).join('<span class="sep">›</span>');
+  const back = document.getElementById('backBtn');
+  back.disabled = nav.length <= 1;
+  if (nav.length > 1) {
+    const prev = nav[nav.length - 2];
+    back.textContent = `◀ ${prev.title}へ戻る`;
+    back.title = `${prev.title}へ戻る`;
+  } else {
+    back.textContent = '◀ 戻る';
+  }
+  document.getElementById('homeBtn').disabled = nav.length <= 1;
+}
+
+/* =========================================================
+   Global keyboard
+   ========================================================= */
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea, select')) return;
+  if (!keyHandler) return;
+  keyHandler(e);
+});
+
+/* =========================================================
+   Render dispatch
+   ========================================================= */
+function render() {
+  stopTimer();
+  keyHandler = null;
+  quizState = null;
+  updateHeader();
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+  const cur = current();
+  switch (cur.screen) {
+    case 'home': renderHome(main); break;
+    case 'subjects': renderSubjects(main); break;
+    case 'koumin': renderKouminHome(main); break;
+    case 'gijutsu': renderGijutsuHome(main); break;
+    case 'kanji': renderKanjiHome(main); break;
+    case 'other': renderOtherHome(main); break;
+    case 'quizFlash': renderQuizFlash(main, cur); break;
+    case 'quizChoice': renderQuizChoice(main, cur); break;
+    case 'quizNumChoice': renderNumChoice(main, cur); break;
+    case 'quizWrite': renderQuizWrite(main, cur); break;
+    case 'quizEnglish': renderEnglish(main, cur); break;
+    case 'quizFill': renderQuizFill(main, cur); break;
+    case 'quizDenki': renderQuizDenki(main, cur); break;
+    case 'kanjiFlash': renderKanjiFlash(main, cur); break;
+    case 'result': renderResult(main, cur); break;
+    default: main.innerHTML = '<p>不明な画面です</p>';
+  }
+  document.getElementById('backBtn').onclick = goBack;
+  document.getElementById('homeBtn').onclick = goHome;
+}
+
+/* =========================================================
+   Home
+   ========================================================= */
+function renderHome(main) {
+  const total = KOUMIN_QA.length + KOUMIN_NUM.length + KOUMIN_DESC.length + KOUMIN_KANJI.length +
+    GIJUTSU_QA.length + KATEI_QA.length + DENKI_ITEMS.length +
+    READ_CARDS.length + WRITE_CARDS.length + KOUMIN_KANJI.length + ENGLISH_QA.length;
+  main.innerHTML = `
+    <section class="home-screen">
+      <div class="eyebrow">JUNIOR HIGH 3 / 2nd TERM FINAL EXAM</div>
+      <h1>中３ 二学期末考査 総合対策アプリ</h1>
+      <p class="home-sub">公民・技術・家庭・漢字・英語を一気に攻略。キーボードだけで快適に学習できます。</p>
+      <div class="home-summary">
+        <div class="home-sum-card"><div class="lbl">公民 一問一答</div><div class="val">${KOUMIN_QA.length}</div></div>
+        <div class="home-sum-card"><div class="lbl">公民 数字系</div><div class="val">${KOUMIN_NUM.length}</div></div>
+        <div class="home-sum-card"><div class="lbl">公民 記述式</div><div class="val">${KOUMIN_DESC.length}</div></div>
+        <div class="home-sum-card"><div class="lbl">技術</div><div class="val">${GIJUTSU_QA.length}</div></div>
+        <div class="home-sum-card"><div class="lbl">家庭</div><div class="val">${KATEI_QA.length}</div></div>
+        <div class="home-sum-card"><div class="lbl">特定電気用品</div><div class="val">${DENKI_ITEMS.length}</div></div>
+        <div class="home-sum-card"><div class="lbl">国語漢字</div><div class="val">${READ_CARDS.length + WRITE_CARDS.length}</div></div>
+        <div class="home-sum-card"><div class="lbl">英語暗唱</div><div class="val">${ENGLISH_QA.length}</div></div>
+      </div>
+      <button class="home-start-btn" id="startBtn">学習を始める [Space]</button>
+      <p class="home-guide">
+        総収録問題数 <strong>${total}</strong> 問<br>
+        <strong>Space</strong> で学習開始 / 各画面でも Space・Enter・矢印キーで操作できます
+      </p>
+    </section>
+  `;
+  document.getElementById('startBtn').addEventListener('click', () => goTo('subjects', {}, '科目選択', 'home'));
+  keyHandler = (e) => {
+    if (e.code === 'Space') { e.preventDefault(); goTo('subjects', {}, '科目選択', 'home'); }
+  };
+}
+
+/* =========================================================
+   Subject selection
+   ========================================================= */
+function renderSubjects(main) {
+  main.innerHTML = `
+    <div style="max-width:1000px;margin:0 auto;">
+      <div class="eyebrow" style="margin-bottom:6px;">SELECT SUBJECT</div>
+      <h1 style="margin:0 0 18px;font-size:1.7rem;">学習する科目を選んでください</h1>
+      <div class="subject-grid">
+        <button class="subject-card" data-sub="koumin">
+          <div class="icon">⚖️</div>
+          <div class="title">公民</div>
+          <div class="desc">一問一答・数字・記述式・要練習漢字</div>
+          <div class="count">${KOUMIN_QA.length + KOUMIN_NUM.length + KOUMIN_DESC.length + KOUMIN_KANJI.length} 問収録</div>
+        </button>
+        <button class="subject-card" data-sub="gijutsu">
+          <div class="icon">🔌</div>
+          <div class="title">技家（技術・家庭）</div>
+          <div class="desc">技術・家庭の一問一答、特定電気用品クイズ</div>
+          <div class="count">${GIJUTSU_QA.length + KATEI_QA.length + DENKI_ITEMS.length} 問収録</div>
+        </button>
+        <button class="subject-card" data-sub="kanji">
+          <div class="icon">✍️</div>
+          <div class="title">漢字</div>
+          <div class="desc">国語漢字・公民漢字のフラッシュカード</div>
+          <div class="count">${READ_CARDS.length + WRITE_CARDS.length + KOUMIN_KANJI.length * 2} 問収録</div>
+        </button>
+        <button class="subject-card" data-sub="other">
+          <div class="icon">🌐</div>
+          <div class="title">その他</div>
+          <div class="desc">憲法復習アプリ・英語暗唱テスト対策</div>
+          <div class="count">外部アプリ / ${ENGLISH_QA.length} 問</div>
+        </button>
+      </div>
+    </div>
+  `;
+  main.querySelectorAll('.subject-card').forEach(el => {
+    el.addEventListener('click', () => {
+      const sub = el.dataset.sub;
+      const titles = {koumin:'公民ホーム', gijutsu:'技家ホーム', kanji:'漢字ホーム', other:'その他ホーム'};
+      goTo(sub, {}, titles[sub], 'home');
+    });
+  });
+}
+
+/* =========================================================
+   Subject homes
+   ========================================================= */
+function renderKouminHome(main) {
+  main.innerHTML = `
+    <div class="sub-home">
+      <div class="eyebrow">CIVICS</div>
+      <h2>公民ホーム</h2>
+      <p class="lead">単元別に4つの学習コンテンツを用意しました。</p>
+      <div class="mode-grid">
+        <button class="mode-card" data-mode="qa-flash">
+          <div class="mtitle">公民一問一答 <span class="mtag">フラッシュカード</span></div>
+          <div class="mdesc">問題を見て答えを思い出す、基本の暗記モード（${KOUMIN_QA.length}問）</div>
+        </button>
+        <button class="mode-card" data-mode="qa-choice">
+          <div class="mtitle">公民一問一答 <span class="mtag">4択</span></div>
+          <div class="mdesc">似た語句から選ぶ4択モードで知識を定着（${KOUMIN_QA.length}問）</div>
+        </button>
+        <button class="mode-card" data-mode="num-write">
+          <div class="mtitle">公民数字系 <span class="mtag">記述式</span></div>
+          <div class="mdesc">数字をキーボードで入力。誤答だけ復習も可能（${KOUMIN_NUM.length}問）</div>
+        </button>
+        <button class="mode-card" data-mode="num-choice">
+          <div class="mtitle">公民数字系 <span class="mtag">4択</span></div>
+          <div class="mdesc">数値タイプ別に自動生成したダミーで4択（${KOUMIN_NUM.length}問）</div>
+        </button>
+        <button class="mode-card" data-mode="desc-flash">
+          <div class="mtitle">公民記述問題 <span class="mtag">フラッシュカード</span></div>
+          <div class="mdesc">模範解答を確認しながら記述対策（${KOUMIN_DESC.length}問）</div>
+        </button>
+        <button class="mode-card" data-mode="desc-fill">
+          <div class="mtitle">公民記述問題 <span class="mtag">穴埋め</span></div>
+          <div class="mdesc">模範解答の重要語句を4択で穴埋め（${KOUMIN_DESC.length}問）</div>
+        </button>
+      </div>
+    </div>
+  `;
+  main.querySelectorAll('.mode-card').forEach(el => {
+    el.addEventListener('click', () => {
+      const m = el.dataset.mode;
+      if (m === 'qa-flash') startFlash({title:'公民一問一答', modeName:'フラッシュカードモード', data: KOUMIN_QA, subject:'koumin'});
+      else if (m === 'qa-choice') startChoice({title:'公民一問一答', modeName:'4択モード', data: KOUMIN_QA, subject:'koumin'});
+      else if (m === 'num-write') startNumWrite();
+      else if (m === 'num-choice') startNumChoice();
+      else if (m === 'desc-flash') startDescFlash();
+      else if (m === 'desc-fill') startDescFill();
+    });
+  });
+}
+
+function renderGijutsuHome(main) {
+  main.innerHTML = `
+    <div class="sub-home">
+      <div class="eyebrow">TECHNOLOGY &amp; HOME ECONOMICS</div>
+      <h2>技家ホーム</h2>
+      <p class="lead">技術・家庭の一問一答と、特定電気用品の高速仕分けゲーム。</p>
+      <div class="mode-grid">
+        <button class="mode-card" data-mode="g-flash">
+          <div class="mtitle">技術一問一答 <span class="mtag">フラッシュカード</span></div>
+          <div class="mdesc">技術分野の重要語句を暗記（${GIJUTSU_QA.length}問）</div>
+        </button>
+        <button class="mode-card" data-mode="g-choice">
+          <div class="mtitle">技術一問一答 <span class="mtag">4択</span></div>
+          <div class="mdesc">近い分野の語句から選ぶ4択（${GIJUTSU_QA.length}問）</div>
+        </button>
+        <button class="mode-card" data-mode="k-flash">
+          <div class="mtitle">家庭一問一答 <span class="mtag">フラッシュカード</span></div>
+          <div class="mdesc">家庭分野の重要語句を暗記（${KATEI_QA.length}問）</div>
+        </button>
+        <button class="mode-card" data-mode="k-choice">
+          <div class="mtitle">家庭一問一答 <span class="mtag">4択</span></div>
+          <div class="mdesc">近い分野の語句から選ぶ4択（${KATEI_QA.length}問）</div>
+        </button>
+        <button class="mode-card" data-mode="denki">
+          <div class="mtitle">特定電気用品クイズ <span class="mtag">高速仕分け</span></div>
+          <div class="mdesc">特定 / 非特定 を素早く仕分けるゲーム（${DENKI_ITEMS.length}品目）</div>
+        </button>
+      </div>
+    </div>
+  `;
+  main.querySelectorAll('.mode-card').forEach(el => {
+    el.addEventListener('click', () => {
+      const m = el.dataset.mode;
+      if (m === 'g-flash') startFlash({title:'技術一問一答', modeName:'フラッシュカードモード', data: GIJUTSU_QA, subject:'gijutsu'});
+      else if (m === 'g-choice') startChoice({title:'技術一問一答', modeName:'4択モード', data: GIJUTSU_QA, subject:'gijutsu'});
+      else if (m === 'k-flash') startFlash({title:'家庭一問一答', modeName:'フラッシュカードモード', data: KATEI_QA, subject:'gijutsu'});
+      else if (m === 'k-choice') startChoice({title:'家庭一問一答', modeName:'4択モード', data: KATEI_QA, subject:'gijutsu'});
+      else if (m === 'denki') startDenki();
+    });
+  });
+}
+
+function renderKanjiHome(main) {
+  main.innerHTML = `
+    <div class="sub-home">
+      <div class="eyebrow">KANJI TRAINING</div>
+      <h2>漢字ホーム</h2>
+      <p class="lead">読み / 書きを切り替え、進捗を保存しながら学習できます。</p>
+      <div class="mode-grid">
+        <button class="mode-card" data-sub="kokugo">
+          <div class="mtitle">国語漢字フラッシュカード</div>
+          <div class="mdesc">読み ${READ_CARDS.length} 問 / 書き ${WRITE_CARDS.length} 問</div>
+        </button>
+        <button class="mode-card" data-sub="koumin">
+          <div class="mtitle">公民漢字フラッシュカード</div>
+          <div class="mdesc">公民の重要漢字 ${KOUMIN_KANJI.length} 語（読み・書き）</div>
+        </button>
+      </div>
+    </div>
+  `;
+  main.querySelectorAll('.mode-card').forEach(el => {
+    el.addEventListener('click', () => {
+      const sub = el.dataset.sub;
+      goTo('kanjiFlash', {subject: sub}, sub === 'kokugo' ? '国語漢字フラッシュカード' : '公民漢字フラッシュカード', 'kanji');
+    });
+  });
+}
+
+function renderOtherHome(main) {
+  main.innerHTML = `
+    <div class="sub-home">
+      <div class="eyebrow">OTHERS</div>
+      <h2>その他ホーム</h2>
+      <p class="lead">憲法の復習と英語の暗唱テスト対策。</p>
+      <div class="mode-grid">
+        <a class="mode-card link-card" href="https://812423gb10-ai.github.io/kenpow/" target="_blank" rel="noopener noreferrer">
+          <div class="mtitle">憲法復習アプリ <span class="mtag">外部サイト</span></div>
+          <div class="mdesc">新しいタブで開きます: https://812423gb10-ai.github.io/kenpow/</div>
+        </a>
+        <button class="mode-card" data-mode="english">
+          <div class="mtitle">英語暗唱テスト対策 <span class="mtag">記述式</span></div>
+          <div class="mdesc">日本語から英文を完全一致で入力（${ENGLISH_QA.length}問）</div>
+        </button>
+      </div>
+    </div>
+  `;
+  main.querySelector('[data-mode="english"]').addEventListener('click', startEnglish);
+}
+
+/* =========================================================
+   Quiz: Flashcard (Q&A / 記述)
+   ========================================================= */
+function startFlash(opts) {
+  const data = opts.data.map((d, i) => ({...d, _i:i}));
+  quizState = {
+    type: 'flash',
+    title: opts.title,
+    modeName: opts.modeName,
+    subject: opts.subject,
+    list: shuffle(data),
+    index: 0,
+    revealed: false,
+    isDesc: !!opts.isDesc,
+    homeTitle: opts.title.replace(/\s.*$/, '') === '公民一問一答' ? '公民ホーム' : null
+  };
+  goTo('quizFlash', {opts}, opts.title + '（' + opts.modeName + '）', opts.subject);
+}
+function startDescFlash() {
+  const data = KOUMIN_DESC.map(d => ({q:d.q, a:d.a, c:'記述'}));
+  startFlash({title:'公民記述問題', modeName:'フラッシュカードモード', data, subject:'koumin', isDesc:true});
+}
+
+function renderQuizFlash(main, cur) {
+  if (!quizState || quizState.type !== 'flash' || quizState.navId !== cur.id) {
+    quizState = initFlash(cur.params.opts);
+    quizState.navId = cur.id;
+  }
+  const s = quizState;
+  startTimerOnce(s);
+  if (s.index >= s.list.length) { finishFlash(s); return; }
+  const item = s.list[s.index];
+  main.innerHTML = `
+    <div class="quiz">
+      <div class="quiz-top">
+        <div class="qtitle">${esc(s.title)} <span style="color:var(--muted);font-weight:600;font-size:.85rem;">/ ${esc(s.modeName)}</span></div>
+        <div class="quiz-stats">
+          <span>進捗 <strong>${s.index + 1} / ${s.list.length}</strong></span>
+          <span>⏱ <strong id="quizTimer">${fmtTime(elapsedSec())}</strong></span>
+        </div>
+      </div>
+      <div class="quiz-body">
+        <div class="flash">
+          <div class="flash-label">${s.revealed ? 'ANSWER' : 'QUESTION'}</div>
+          <div class="flash-q"><div class="qtext">${esc(item.q)}</div></div>
+          <div class="flash-a">
+            <div class="caption">${s.revealed ? (s.isDesc ? '模範解答' : '正答') : '　'}</div>
+            <div class="atext ${s.revealed ? '' : 'hidden'}" id="flashAnswer">${esc(item.a)}</div>
+          </div>
+          <div class="flash-bottom">
+            ${s.revealed
+              ? `<button class="btn primary" id="nextBtn">次へ ▶ [Space]</button>`
+              : `<button class="btn primary" id="revealBtn">答えを見る [Space]</button>`}
+          </div>
+        </div>
+        <div class="nav-row">
+          <button class="btn" id="prevBtn" ${s.index === 0 && !s.revealed ? 'disabled' : ''}>◀ 前へ [←]</button>
+          <button class="btn" id="nextBtn2">次へ ▶ [Space / →]</button>
+        </div>
+      </div>
+    </div>
+  `;
+  const reveal = () => { if (!s.revealed) { s.revealed = true; renderQuizFlash(main, cur); } };
+  const next = () => {
+    if (!s.revealed) { s.revealed = true; renderQuizFlash(main, cur); return; }
+    s.index++; s.revealed = false;
+    if (s.index >= s.list.length) { finishFlash(s); return; }
+    renderQuizFlash(main, cur);
+  };
+  const prev = () => {
+    if (s.revealed) { s.revealed = false; }
+    else if (s.index > 0) { s.index--; s.revealed = true; }
+    renderQuizFlash(main, cur);
+  };
+  const rb = document.getElementById('revealBtn'); if (rb) rb.addEventListener('click', reveal);
+  const nb = document.getElementById('nextBtn'); if (nb) nb.addEventListener('click', next);
+  const nb2 = document.getElementById('nextBtn2'); if (nb2) nb2.addEventListener('click', next);
+  const pb = document.getElementById('prevBtn'); if (pb) pb.addEventListener('click', prev);
+  keyHandler = (e) => {
+    if (e.code === 'Space' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+  };
+}
+function initFlash(opts) {
+  return {
+    type: 'flash',
+    title: opts.title,
+    modeName: opts.modeName,
+    subject: opts.subject,
+    isDesc: !!opts.isDesc,
+    list: shuffle(opts.data.slice()),
+    index: 0,
+    revealed: false
+  };
+}
+function startTimerOnce(s) {
+  if (!timerInterval) {
+    if (s._started) return;
+    s._started = true;
+    startTimer();
+  }
+}
+function finishFlash(s) {
+  stopTimer();
+  replaceNav('result', {
+    title: s.title,
+    modeName: s.modeName,
+    elapsed: elapsedSec(),
+    correct: null,
+    total: s.list.length,
+    subject: s.subject,
+    retry: {kind:'flash', opts: {title:s.title, modeName:s.modeName, data: s.list, subject: s.subject, isDesc: s.isDesc}}
+  }, s.title, s.subject);
+}
+
+/* =========================================================
+   Quiz: 4-choice (Q&A)
+   ========================================================= */
+function startChoice(opts) {
+  const pool = opts.data;
+  const list = shuffle(opts.data.slice());
+  quizState = {
+    type: 'choice',
+    title: opts.title,
+    modeName: opts.modeName,
+    subject: opts.subject,
+    pool,
+    list,
+    index: 0,
+    choices: null,
+    correctIndex: -1,
+    selected: null,
+    score: 0,
+    _started: false
+  };
+  goTo('quizChoice', {opts}, opts.title + '（' + opts.modeName + '）', opts.subject);
+}
+function buildQAChoices(item, pool) {
+  const same = pool.filter(x => x.c === item.c && x.a !== item.a);
+  const other = pool.filter(x => x.c !== item.c && x.a !== item.a);
+  const used = new Set([item.a]);
+  const out = [];
+  for (const x of shuffle(same)) { if (out.length >= 3) break; if (used.has(x.a)) continue; out.push(x.a); used.add(x.a); }
+  for (const x of shuffle(other)) { if (out.length >= 3) break; if (used.has(x.a)) continue; out.push(x.a); used.add(x.a); }
+  const choices = shuffle([item.a, ...out]);
+  return { choices, correctIndex: choices.indexOf(item.a) };
+}
+function renderQuizChoice(main, cur) {
+  if (!quizState || quizState.type !== 'choice' || quizState.navId !== cur.id) {
+    quizState = initChoice(cur.params.opts);
+    quizState.navId = cur.id;
+  }
+  const s = quizState;
+  startTimerOnce(s);
+  if (s.index >= s.list.length) { finishChoice(s); return; }
+  if (!s.choices) {
+    const item = s.list[s.index];
+    const { choices, correctIndex } = buildQAChoices(item, s.pool);
+    s.choices = choices; s.correctIndex = correctIndex; s.selected = null;
+  }
+  const item = s.list[s.index];
+  main.innerHTML = `
+    <div class="quiz">
+      <div class="quiz-top">
+        <div class="qtitle">${esc(s.title)} <span style="color:var(--muted);font-weight:600;font-size:.85rem;">/ ${esc(s.modeName)}</span></div>
+        <div class="quiz-stats">
+          <span>進捗 <strong>${s.index + 1} / ${s.list.length}</strong></span>
+          <span>⏱ <strong id="quizTimer">${fmtTime(elapsedSec())}</strong></span>
+          <span>Score <strong>${s.score}</strong></span>
+        </div>
+      </div>
+      <div class="quiz-body choice-wrap">
+        <div class="choice-q">${esc(item.q)}</div>
+        <div class="choice-grid" id="choiceGrid">
+          ${s.choices.map((c, i) => `<button class="choice-btn" data-idx="${i}"><span class="num">${i+1}</span><span>${esc(c)}</span></button>`).join('')}
+        </div>
+        <div class="choice-result" id="choiceResult" style="display:${s.selected === null ? 'none' : 'flex'}"></div>
+      </div>
+    </div>
+  `;
+  const buttons = main.querySelectorAll('.choice-btn');
+  buttons.forEach(b => b.addEventListener('click', () => selectChoice(parseInt(b.dataset.idx), main, cur)));
+  if (s.selected !== null) {
+    buttons.forEach((b, i) => {
+      b.disabled = true;
+      if (i === s.correctIndex) b.classList.add('correct');
+      if (i === s.selected && i !== s.correctIndex) b.classList.add('wrong');
+    });
+    const res = document.getElementById('choiceResult');
+    res.style.display = 'flex';
+    const ok = s.selected === s.correctIndex;
+    res.innerHTML = `
+      <div class="msg ${ok ? 'ok' : 'ng'}">${ok ? '正解！' : '不正解（正解は: <span class="ans">' + esc(s.choices[s.correctIndex]) + '</span>）'}</div>
+      <button class="btn primary" id="nextChoiceBtn">次の問題へ ▶ [Space]</button>
+    `;
+    document.getElementById('nextChoiceBtn').addEventListener('click', () => nextChoice(main, cur));
+  }
+  keyHandler = (e) => {
+    if (s.selected === null) {
+      if (e.key >= '1' && e.key <= '4') {
+        e.preventDefault();
+        const idx = parseInt(e.key) - 1;
+        if (idx < s.choices.length) selectChoice(idx, main, cur);
+      }
+    } else {
+      if (e.code === 'Space' || e.key === 'Enter' || e.key === 'ArrowRight') {
+        e.preventDefault(); nextChoice(main, cur);
+      }
+    }
+  };
+}
+function selectChoice(idx, main, cur) {
+  const s = quizState;
+  if (s.selected !== null) return;
+  s.selected = idx;
+  if (idx === s.correctIndex) s.score++;
+  renderQuizChoice(main, cur);
+}
+function nextChoice(main, cur) {
+  const s = quizState;
+  s.index++; s.choices = null; s.selected = null;
+  if (s.index >= s.list.length) { finishChoice(s); return; }
+  renderQuizChoice(main, cur);
+}
+function initChoice(opts) {
+  return {
+    type: 'choice',
+    title: opts.title, modeName: opts.modeName, subject: opts.subject,
+    pool: opts.data,
+    list: shuffle(opts.data.slice()),
+    index: 0, choices: null, correctIndex: -1, selected: null, score: 0,
+    _started: false
+  };
+}
+function finishChoice(s) {
+  stopTimer();
+  replaceNav('result', {
+    title: s.title, modeName: s.modeName, elapsed: elapsedSec(),
+    correct: s.score, total: s.list.length, subject: s.subject,
+    retry: {kind:'choice', opts: {title: s.title, modeName: s.modeName, data: s.pool, subject: s.subject}}
+  }, s.title, s.subject);
+}
+
+/* =========================================================
+   Quiz: 数字 記述式
+   ========================================================= */
+function startNumWrite() {
+  const list = shuffle(KOUMIN_NUM.map(x => ({...x})));
+  quizState = {
+    type: 'numWrite',
+    title: '公民数字系',
+    modeName: '記述式モード',
+    subject: 'koumin',
+    list,
+    index: 0,
+    result: null,
+    input: '',
+    correctList: [],
+    wrongList: [],
+    _started: false
+  };
+  goTo('quizWrite', {opts: quizState}, '公民数字系（記述式モード）', 'koumin');
+}
+function renderQuizWrite(main, cur) {
+  if (!quizState || quizState.type !== 'numWrite' || quizState.navId !== cur.id) {
+    quizState = initNumWrite(cur.params.opts);
+    quizState.navId = cur.id;
+  }
+  const s = quizState;
+  startTimerOnce(s);
+  if (s.index >= s.list.length) { finishNumWrite(s); return; }
+  const item = s.list[s.index];
+  main.innerHTML = `
+    <div class="quiz">
+      <div class="quiz-top">
+        <div class="qtitle">${esc(s.title)} <span style="color:var(--muted);font-weight:600;font-size:.85rem;">/ ${esc(s.modeName)}</span></div>
+        <div class="quiz-stats">
+          <span>進捗 <strong>${s.index + 1} / ${s.list.length}</strong></span>
+          <span>⏱ <strong id="quizTimer">${fmtTime(elapsedSec())}</strong></span>
+          <span>正答 <strong>${s.correctList.length}</strong></span>
+        </div>
+      </div>
+      <div class="quiz-body">
+        <div class="write-wrap">
+          <div class="write-q">${esc(item.q)}</div>
+          <div class="write-input-row">
+            <input type="text" id="writeInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="半角数字で入力" ${s.result ? 'disabled' : ''}>
+            <button class="btn primary" id="submitBtn" ${s.result ? 'disabled' : ''}>回答を確定 [Enter]</button>
+          </div>
+          <div class="write-feedback">
+            ${s.result ? (
+              s.result.ok
+                ? `<div class="res ok">正解！</div>`
+                : `<div class="res ng">不正解</div><div class="ans">正解: ${esc(item.a)}</div>`
+            ) : ''}
+          </div>
+          <div class="gauge"><div id="gaugeFill"></div></div>
+        </div>
+      </div>
+    </div>
+  `;
+  const input = document.getElementById('writeInput');
+  if (!s.result) {
+    setTimeout(() => input.focus(), 30);
+    input.value = s.input;
+    input.addEventListener('input', () => { s.input = input.value; });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); submitNumWrite(main, cur); }
+    });
+    document.getElementById('submitBtn').addEventListener('click', () => submitNumWrite(main, cur));
+  } else {
+    const delay = s.result.ok ? 1000 : 2200;
+    const g = document.getElementById('gaugeFill');
+    g.style.transition = 'none'; g.style.width = '100%';
+    void g.offsetWidth;
+    g.style.transition = `width ${delay}ms linear`; g.style.width = '0%';
+    clearTimeout(s._advanceTimer);
+    s._advanceTimer = setTimeout(() => advanceNumWrite(main, cur), delay);
+    keyHandler = (e) => {
+      if (e.code === 'Space' || e.key === 'Enter' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        clearTimeout(s._advanceTimer);
+        advanceNumWrite(main, cur);
+      }
+    };
+  }
+}
+function normalizeNum(s) {
+  return String(s).trim().replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+}
+function submitNumWrite(main, cur) {
+  const s = quizState;
+  if (s.result) return;
+  const item = s.list[s.index];
+  const input = normalizeNum(s.input);
+  const correct = normalizeNum(item.a);
+  const ok = input === correct;
+  s.result = { ok };
+  if (ok) s.correctList.push(item); else s.wrongList.push(item);
+  renderQuizWrite(main, cur);
+}
+function advanceNumWrite(main, cur) {
+  const s = quizState;
+  s.index++; s.result = null; s.input = '';
+  if (s.index >= s.list.length) { finishNumWrite(s); return; }
+  renderQuizWrite(main, cur);
+}
+function initNumWrite(opts) {
+  const list = opts && opts.list ? opts.list : shuffle(KOUMIN_NUM.map(x => ({...x})));
+  return {
+    type: 'numWrite',
+    title: '公民数字系',
+    modeName: '記述式モード',
+    subject: 'koumin',
+    list: list.slice(),
+    index: 0, result: null, input: '',
+    correctList: [], wrongList: [],
+    _started: false
+  };
+}
+function finishNumWrite(s) {
+  stopTimer();
+  replaceNav('result', {
+    title: s.title, modeName: s.modeName, elapsed: elapsedSec(),
+    correct: s.correctList.length, total: s.list.length, subject: s.subject,
+    wrongList: s.wrongList.map(x => ({q: x.q, a: x.a})),
+    retry: {kind:'numWrite'},
+    retryWrong: s.wrongList.length > 0 ? {kind:'numWrite', list: s.wrongList} : null
+  }, s.title, s.subject);
+}
+
+/* =========================================================
+   Quiz: 数字 4択
+   ========================================================= */
+function initNumChoice() {
+  const pool = KOUMIN_NUM;
+  return {
+    type: 'numChoice',
+    title: '公民数字系',
+    modeName: '4択モード',
+    subject: 'koumin',
+    pool,
+    list: shuffle(pool.map(x => ({...x}))),
+    index: 0,
+    choices: null,
+    correctIndex: -1,
+    selected: null,
+    score: 0,
+    _started: false
+  };
+}
+function startNumChoice() {
+  goTo('quizNumChoice', {}, '公民数字系（4択モード）', 'koumin');
+}
+function numType(answer) {
+  const n = parseInt(String(answer).replace(/[^\d-]/g, ''), 10);
+  if (isNaN(n)) return '1digit';
+  if (n >= 1000) return 'year';
+  if (n >= 100) return '3digit';
+  if (n >= 10) return '2digit';
+  return '1digit';
+}
+function genNumDistractors(correct, type) {
+  const correctNum = parseInt(String(correct).replace(/[^\d-]/g, ''), 10);
+  const res = new Set();
+  let min = 1, max = 9;
+  if (type === 'year') { min = 1955; max = 2020; }
+  else if (type === '3digit') { min = 100; max = 999; }
+  else if (type === '2digit') { min = 10; max = 99; }
+  else { min = 1; max = 9; }
+  let guard = 0;
+  while (res.size < 3 && guard++ < 500) {
+    const n = min + Math.floor(Math.random() * (max - min + 1));
+    if (n !== correctNum) res.add(n);
+  }
+  return [...res].map(String);
+}
+function buildNumChoices(item) {
+  const type = numType(item.a);
+  const distractors = genNumDistractors(item.a, type);
+  const choices = shuffle([item.a, ...distractors]);
+  return { choices, correctIndex: choices.indexOf(item.a) };
+}
+function renderNumChoice(main, cur) {
+  if (!quizState || quizState.type !== 'numChoice' || quizState.navId !== cur.id) {
+    quizState = initNumChoice();
+    quizState.navId = cur.id;
+  }
+  const s = quizState;
+  startTimerOnce(s);
+  if (s.index >= s.list.length) { finishNumChoice(s); return; }
+  if (!s.choices) {
+    const { choices, correctIndex } = buildNumChoices(s.list[s.index]);
+    s.choices = choices; s.correctIndex = correctIndex; s.selected = null;
+  }
+  const item = s.list[s.index];
+  main.innerHTML = `
+    <div class="quiz">
+      <div class="quiz-top">
+        <div class="qtitle">${esc(s.title)} <span style="color:var(--muted);font-weight:600;font-size:.85rem;">/ ${esc(s.modeName)}</span></div>
+        <div class="quiz-stats">
+          <span>進捗 <strong>${s.index + 1} / ${s.list.length}</strong></span>
+          <span>⏱ <strong id="quizTimer">${fmtTime(elapsedSec())}</strong></span>
+          <span>Score <strong>${s.score}</strong></span>
+        </div>
+      </div>
+      <div class="quiz-body choice-wrap">
+        <div class="choice-q">${esc(item.q)}</div>
+        <div class="choice-grid" id="choiceGrid">
+          ${s.choices.map((c, i) => `<button class="choice-btn" data-idx="${i}"><span class="num">${i+1}</span><span>${esc(c)}</span></button>`).join('')}
+        </div>
+        <div class="choice-result" id="choiceResult" style="display:${s.selected === null ? 'none' : 'flex'}"></div>
+      </div>
+    </div>
+  `;
+  const buttons = main.querySelectorAll('.choice-btn');
+  buttons.forEach(b => b.addEventListener('click', () => selectNumChoice(parseInt(b.dataset.idx), main, cur)));
+  if (s.selected !== null) {
+    buttons.forEach((b, i) => {
+      b.disabled = true;
+      if (i === s.correctIndex) b.classList.add('correct');
+      if (i === s.selected && i !== s.correctIndex) b.classList.add('wrong');
+    });
+    const res = document.getElementById('choiceResult');
+    res.style.display = 'flex';
+    const ok = s.selected === s.correctIndex;
+    res.innerHTML = `
+      <div class="msg ${ok ? 'ok' : 'ng'}">${ok ? '正解！' : '不正解（正解は: <span class="ans">' + esc(s.choices[s.correctIndex]) + '</span>）'}</div>
+      <button class="btn primary" id="nextChoiceBtn">次の問題へ ▶ [Space]</button>
+    `;
+    document.getElementById('nextChoiceBtn').addEventListener('click', () => nextNumChoice(main, cur));
+  }
+  keyHandler = (e) => {
+    if (s.selected === null) {
+      if (e.key >= '1' && e.key <= '4') {
+        e.preventDefault();
+        const idx = parseInt(e.key) - 1;
+        if (idx < s.choices.length) selectNumChoice(idx, main, cur);
+      }
+    } else {
+      if (e.code === 'Space' || e.key === 'Enter' || e.key === 'ArrowRight') {
+        e.preventDefault(); nextNumChoice(main, cur);
+      }
+    }
+  };
+}
+function selectNumChoice(idx, main, cur) {
+  const s = quizState;
+  if (s.selected !== null) return;
+  s.selected = idx;
+  if (idx === s.correctIndex) s.score++;
+  renderNumChoice(main, cur);
+}
+function nextNumChoice(main, cur) {
+  const s = quizState;
+  s.index++; s.choices = null; s.selected = null;
+  if (s.index >= s.list.length) { finishNumChoice(s); return; }
+  renderNumChoice(main, cur);
+}
+function finishNumChoice(s) {
+  stopTimer();
+  replaceNav('result', {
+    title: s.title, modeName: s.modeName, elapsed: elapsedSec(),
+    correct: s.score, total: s.list.length, subject: s.subject,
+    retry: {kind:'numChoice'}
+  }, s.title, s.subject);
+}
+
+/* =========================================================
+   Quiz: 記述式 穴埋め
+   ========================================================= */
+const ALL_KW = uniq(KOUMIN_DESC.flatMap(d => d.kw));
+function pickKws(correct, pool, n) {
+  const cands = pool.filter(k => k !== correct && k.length > 0);
+  cands.sort((a, b) => Math.abs(a.length - correct.length) - Math.abs(b.length - correct.length));
+  const top = cands.slice(0, Math.max(n * 3, 15));
+  const out = [];
+  const used = new Set([correct]);
+  for (const k of shuffle(top)) {
+    if (out.length >= n) break;
+    if (used.has(k)) continue;
+    out.push(k); used.add(k);
+  }
+  // fallback
+  for (const k of shuffle(cands)) {
+    if (out.length >= n) break;
+    if (used.has(k)) continue;
+    out.push(k); used.add(k);
+  }
+  return out;
+}
+function startDescFill() {
+  const list = shuffle(KOUMIN_DESC.map(d => ({...d})));
+  quizState = {
+    type: 'fill',
+    title: '公民記述問題',
+    modeName: '穴埋めモード',
+    subject: 'koumin',
+    list,
+    index: 0,
+    cq: null,
+    wrongCount: 0,
+    _started: false
+  };
+  goTo('quizFill', {opts: quizState}, '公民記述問題（穴埋めモード）', 'koumin');
+}
+function initFill(opts) {
+  return {
+    type: 'fill',
+    title: '公民記述問題', modeName: '穴埋めモード', subject: 'koumin',
+    list: shuffle(KOUMIN_DESC.map(d => ({...d}))),
+    index: 0, cq: null, wrongCount: 0, _started: false
+  };
+}
+function setupFillQuestion(s) {
+  const item = s.list[s.index];
+  const validKw = uniq(item.kw.filter(k => k && item.a.includes(k)));
+  const count = Math.max(1, 1 + Math.floor(Math.random() * Math.max(1, validKw.length)));
+  const chosen = shuffle(validKw).slice(0, Math.min(count, validKw.length));
+  chosen.sort((a, b) => item.a.indexOf(a) - item.a.indexOf(b));
+  s.cq = {
+    item,
+    keywords: chosen,
+    blankCount: chosen.length,
+    currentBlank: 0,
+    allDone: false,
+    filled: {},
+    choices: null,
+    selected: null
+  };
+}
+function buildFillHTML(answer, cq) {
+  const matches = [];
+  cq.keywords.forEach((kw, i) => {
+    let idx = answer.indexOf(kw);
+    while (idx !== -1) {
+      matches.push({start: idx, end: idx + kw.length, num: i + 1, kw});
+      idx = answer.indexOf(kw, idx + 1);
+    }
+  });
+  matches.sort((a, b) => a.start - b.start || b.end - a.end);
+  const filtered = [];
+  let lastEnd = -1;
+  for (const m of matches) {
+    if (m.start >= lastEnd) { filtered.push(m); lastEnd = m.end; }
+  }
+  let html = '';
+  let pos = 0;
+  for (const m of filtered) {
+    html += esc(answer.slice(pos, m.start));
+    if (cq.filled[m.num]) {
+      html += `<span class="blank filled">${esc(cq.filled[m.num])}</span>`;
+    } else if (m.num === cq.currentBlank + 1) {
+      html += `<span class="blank current">(${m.num}) [ ＿＿ ]</span>`;
+    } else {
+      html += `<span class="blank">(${m.num}) [ ＿＿ ]</span>`;
+    }
+    pos = m.end;
+  }
+  html += esc(answer.slice(pos));
+  return html;
+}
+function renderQuizFill(main, cur) {
+  if (!quizState || quizState.type !== 'fill' || quizState.navId !== cur.id) {
+    quizState = initFill(cur.params.opts);
+    quizState.navId = cur.id;
+  }
+  const s = quizState;
+  startTimerOnce(s);
+  if (s.index >= s.list.length) { finishFill(s); return; }
+  if (!s.cq) setupFillQuestion(s);
+  const cq = s.cq;
+  const done = cq.allDone;
+  if (!cq.choices && !done) {
+    const correct = cq.keywords[cq.currentBlank];
+    const distractors = pickKws(correct, ALL_KW, 3);
+    cq.choices = shuffle([correct, ...distractors]);
+    cq.selected = null;
+  }
+  main.innerHTML = `
+    <div class="quiz">
+      <div class="quiz-top">
+        <div class="qtitle">${esc(s.title)} <span style="color:var(--muted);font-weight:600;font-size:.85rem;">/ ${esc(s.modeName)}</span></div>
+        <div class="quiz-stats">
+          <span>進捗 <strong>${s.index + 1} / ${s.list.length}</strong></span>
+          <span>⏱ <strong id="quizTimer">${fmtTime(elapsedSec())}</strong></span>
+          <span>空欄 <strong>${Math.min(cq.currentBlank + 1, cq.blankCount)} / ${cq.blankCount}</strong></span>
+        </div>
+      </div>
+      <div class="quiz-body">
+        <div class="fill-wrap">
+          <div class="fill-q">${esc(cq.item.q)}</div>
+          <div class="fill-answer" id="fillAnswer">${buildFillHTML(cq.item.a, cq)}</div>
+          ${done ? `
+            <div style="text-align:center;padding:6px;">
+              <button class="btn primary" id="nextFillBtn">次の問題へ ▶ [Space]</button>
+            </div>
+          ` : `
+            <div class="fill-choices" id="fillChoices">
+              ${cq.choices.map((c, i) => `<button class="choice-btn" data-idx="${i}"><span class="num">${i+1}</span><span>${esc(c)}</span></button>`).join('')}
+            </div>
+            ${cq.selected !== null ? `<div class="choice-result" id="fillResult" style="display:flex"></div>` : ''}
+          `}
+        </div>
+      </div>
+    </div>
+  `;
+  if (!done) {
+    main.querySelectorAll('.choice-btn').forEach(b => b.addEventListener('click', () => selectFill(parseInt(b.dataset.idx), main, cur)));
+    if (cq.selected !== null) {
+      const targetCorrect = cq.keywords[cq.currentBlank];
+      main.querySelectorAll('.choice-btn').forEach((b, i) => {
+        b.disabled = true;
+        if (cq.choices[i] === targetCorrect) b.classList.add('correct');
+        if (i === cq.selected && cq.choices[i] !== targetCorrect) b.classList.add('wrong');
+      });
+      const res = document.getElementById('fillResult');
+      const ok = cq.choices[cq.selected] === targetCorrect;
+      res.innerHTML = `
+        <div class="msg ${ok ? 'ok' : 'ng'}">${ok ? '正解！' : '不正解（正解は: <span class="ans">' + esc(targetCorrect) + '</span>）'}</div>
+      `;
+    }
+    keyHandler = (e) => {
+      if (cq.selected === null && e.key >= '1' && e.key <= '4') {
+        e.preventDefault();
+        const idx = parseInt(e.key) - 1;
+        if (idx < cq.choices.length) selectFill(idx, main, cur);
+      }
+    };
+  } else {
+    document.getElementById('nextFillBtn').addEventListener('click', () => nextFill(main, cur));
+    keyHandler = (e) => {
+      if (e.code === 'Space' || e.key === 'Enter' || e.key === 'ArrowRight') {
+        e.preventDefault(); nextFill(main, cur);
+      }
+    };
+  }
+}
+function selectFill(idx, main, cur) {
+  const s = quizState;
+  const cq = s.cq;
+  if (cq.selected !== null || cq.allDone) return;
+  cq.selected = idx;
+  const correct = cq.keywords[cq.currentBlank];
+  const picked = cq.choices[idx];
+  const ok = picked === correct;
+  if (!ok) s.wrongCount++;
+  cq.filled[cq.currentBlank + 1] = correct;
+  renderQuizFill(main, cur);
+
+  const delay = ok ? 700 : 1200;
+  clearTimeout(stepTimer);
+  stepTimer = setTimeout(() => {
+    cq.currentBlank++;
+    cq.choices = null;
+    cq.selected = null;
+    if (cq.currentBlank >= cq.blankCount) {
+      cq.allDone = true;
+    }
+    renderQuizFill(main, cur);
+  }, delay);
+}
+function nextFill(main, cur) {
+  const s = quizState;
+  s.index++;
+  s.cq = null;
+  if (s.index >= s.list.length) { finishFill(s); return; }
+  renderQuizFill(main, cur);
+}
+function finishFill(s) {
+  stopTimer();
+  replaceNav('result', {
+    title: s.title, modeName: s.modeName, elapsed: elapsedSec(),
+    correct: null, total: s.list.length, subject: s.subject,
+    note: `空欄の誤答数: ${s.wrongCount}`,
+    retry: {kind:'fill'}
+  }, s.title, s.subject);
+}
+
+/* =========================================================
+   Quiz: 特定電気用品
+   ========================================================= */
+function startDenki() {
+  const list = shuffle(DENKI_ITEMS.map(x => ({...x})));
+  quizState = {
+    type: 'denki',
+    title: '特定電気用品クイズ',
+    modeName: '高速仕分け',
+    subject: 'gijutsu',
+    list,
+    index: 0,
+    score: 0,
+    wrongList: [],
+    selected: null,
+    _started: false
+  };
+  goTo('quizDenki', {opts: quizState}, '特定電気用品クイズ', 'gijutsu');
+}
+function renderQuizDenki(main, cur) {
+  if (!quizState || quizState.type !== 'denki' || quizState.navId !== cur.id) {
+    quizState = initDenki(cur.params.opts);
+    quizState.navId = cur.id;
+  }
+  const s = quizState;
+  startTimerOnce(s);
+  if (s.index >= s.list.length) { finishDenki(s); return; }
+  const item = s.list[s.index];
+  main.innerHTML = `
+    <div class="quiz">
+      <div class="quiz-top">
+        <div class="qtitle">${esc(s.title)}</div>
+        <div class="quiz-stats">
+          <span>進捗 <strong>${s.index + 1} / ${s.list.length}</strong></span>
+          <span>⏱ <strong id="quizTimer">${fmtTime(elapsedSec())}</strong></span>
+          <span>Score <strong>${s.score}</strong></span>
+        </div>
+      </div>
+      <div class="quiz-body denki-wrap">
+        <div class="denki-guide">
+          <span>特定電気用品の判定基準:</span>
+          <span>① <b>長時間・無監視</b>で使用されるもの</span>
+          <span>② <b>直接人体に触れる</b>もの</span>
+          <span>③ <b>社会的弱者</b>が使用するもの</span>
+        </div>
+        <div class="denki-stage">
+          <button class="denki-btn left" id="btnLeft">◀ 非特定電気用品<br><small>[A / ←]</small></button>
+          <div class="denki-card" id="denkiCard">${esc(item.name)}</div>
+          <button class="denki-btn right" id="btnRight">特定電気用品 ▶<br><small>[D / →]</small></button>
+          <div class="denki-feedback" id="denkiFb"></div>
+        </div>
+        <div style="text-align:center;color:var(--muted);font-size:.8rem;">カードを左右にドラッグ / スワイプでも仕分けできます</div>
+      </div>
+    </div>
+  `;
+  const card = document.getElementById('denkiCard');
+  const fb = document.getElementById('denkiFb');
+  const doAnswer = (choice) => {
+    if (s.selected !== null) return;
+    s.selected = choice;
+    const ok = (choice === 'specific') === (item.type === 'specific');
+    if (ok) s.score++; else s.wrongList.push(item);
+    fb.textContent = ok ? '○' : '×';
+    fb.className = 'denki-feedback ' + (ok ? 'ok' : 'ng') + ' show';
+    card.classList.add(choice === 'specific' ? 'fly-right' : 'fly-left');
+    setTimeout(() => {
+      fb.classList.remove('show');
+      s.index++;
+      s.selected = null;
+      if (s.index >= s.list.length) { finishDenki(s); return; }
+      renderQuizDenki(main, cur);
+    }, 380);
+  };
+  document.getElementById('btnLeft').addEventListener('click', () => doAnswer('non-specific'));
+  document.getElementById('btnRight').addEventListener('click', () => doAnswer('specific'));
+
+  // Drag
+  let drag = { active: false, startX: 0, dx: 0 };
+  card.addEventListener('pointerdown', (e) => {
+    if (s.selected !== null) return;
+    drag.active = true; drag.startX = e.clientX; drag.dx = 0;
+    card.setPointerCapture(e.pointerId);
+    card.style.transition = 'none';
+  });
+  card.addEventListener('pointermove', (e) => {
+    if (!drag.active) return;
+    drag.dx = e.clientX - drag.startX;
+    card.style.transform = `translateX(${drag.dx}px) rotate(${drag.dx * 0.04}deg)`;
+  });
+  const endDrag = (e) => {
+    if (!drag.active) return;
+    drag.active = false;
+    card.style.transition = '';
+    const dx = drag.dx;
+    if (dx > 80) { card.style.transform = ''; doAnswer('specific'); }
+    else if (dx < -80) { card.style.transform = ''; doAnswer('non-specific'); }
+    else { card.style.transform = ''; }
+  };
+  card.addEventListener('pointerup', endDrag);
+  card.addEventListener('pointercancel', endDrag);
+
+  keyHandler = (e) => {
+    const k = e.key.toLowerCase();
+    if (k === 'a' || e.key === 'ArrowLeft') { e.preventDefault(); doAnswer('non-specific'); }
+    else if (k === 'd' || e.key === 'ArrowRight') { e.preventDefault(); doAnswer('specific'); }
+  };
+}
+function initDenki(opts) {
+  return {
+    type: 'denki', title: '特定電気用品クイズ', modeName: '高速仕分け', subject: 'gijutsu',
+    list: shuffle(DENKI_ITEMS.map(x => ({...x}))),
+    index: 0, score: 0, wrongList: [], selected: null, _started: false
+  };
+}
+function finishDenki(s) {
+  stopTimer();
+  replaceNav('result', {
+    title: s.title, modeName: s.modeName, elapsed: elapsedSec(),
+    correct: s.score, total: s.list.length, subject: s.subject,
+    wrongList: s.wrongList.map(x => ({q: x.name, a: x.type === 'specific' ? '特定電気用品' : '非特定電気用品'})),
+    retry: {kind:'denki'}
+  }, s.title, s.subject);
+}
+
+/* =========================================================
+   Quiz: 英語暗唱
+   ========================================================= */
+function startEnglish() {
+  const list = shuffle(ENGLISH_QA.map(x => ({...x})));
+  quizState = {
+    type: 'english',
+    title: '英語暗唱テスト対策',
+    modeName: '記述式モード',
+    subject: 'other',
+    list,
+    index: 0,
+    result: null,
+    input: '',
+    correctList: [],
+    wrongList: [],
+    _started: false
+  };
+  goTo('quizWrite', {opts: quizState}, '英語暗唱テスト対策', 'other');
+}
+function normalizeEng(s) {
+  return String(s).trim()
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"');
+}
+const _origRenderQuizWrite = renderQuizWrite;
+renderQuizWrite = function(main, cur) {
+  if (quizState && quizState.type === 'english' && quizState.navId === cur.id) {
+    return renderEnglish(main, cur);
+  }
+  return _origRenderQuizWrite(main, cur);
+};
+function renderEnglish(main, cur) {
+  if (!quizState || quizState.type !== 'english' || quizState.navId !== cur.id) {
+    quizState = initEnglish(cur.params.opts);
+    quizState.navId = cur.id;
+  }
+  const s = quizState;
+  startTimerOnce(s);
+  if (s.index >= s.list.length) { finishEnglish(s); return; }
+  const item = s.list[s.index];
+  main.innerHTML = `
+    <div class="quiz">
+      <div class="quiz-top">
+        <div class="qtitle">${esc(s.title)} <span style="color:var(--muted);font-weight:600;font-size:.85rem;">/ ${esc(s.modeName)}</span></div>
+        <div class="quiz-stats">
+          <span>進捗 <strong>${s.index + 1} / ${s.list.length}</strong></span>
+          <span>⏱ <strong id="quizTimer">${fmtTime(elapsedSec())}</strong></span>
+          <span>正答 <strong>${s.correctList.length}</strong></span>
+        </div>
+      </div>
+      <div class="quiz-body">
+        <div class="write-wrap">
+          <div class="write-q">${esc(item.q)}</div>
+          <div class="write-input-row">
+            <input type="text" id="writeInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="英文を入力" ${s.result ? 'disabled' : ''}>
+            <button class="btn primary" id="submitBtn" ${s.result ? 'disabled' : ''}>回答を確定 [Enter]</button>
+          </div>
+          <div class="write-feedback">
+            ${s.result ? (
+              s.result.ok
+                ? `<div class="res ok">正解！</div>`
+                : `<div class="res ng">不正解</div><div class="ans">正解: ${esc(item.a)}</div>`
+            ) : ''}
+          </div>
+          <div class="gauge"><div id="gaugeFill"></div></div>
+        </div>
+      </div>
+    </div>
+  `;
+  const input = document.getElementById('writeInput');
+  if (!s.result) {
+    setTimeout(() => input.focus(), 30);
+    input.value = s.input;
+    input.addEventListener('input', () => { s.input = input.value; });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); submitEnglish(main, cur); }
+    });
+    document.getElementById('submitBtn').addEventListener('click', () => submitEnglish(main, cur));
+  } else {
+    const delay = 2500;
+    const g = document.getElementById('gaugeFill');
+    g.style.transition = 'none'; g.style.width = '100%';
+    void g.offsetWidth;
+    g.style.transition = `width ${delay}ms linear`; g.style.width = '0%';
+    clearTimeout(s._advanceTimer);
+    s._advanceTimer = setTimeout(() => advanceEnglish(main, cur), delay);
+    keyHandler = (e) => {
+      if (e.code === 'Space' || e.key === 'Enter' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        clearTimeout(s._advanceTimer);
+        advanceEnglish(main, cur);
+      }
+    };
+  }
+}
+function submitEnglish(main, cur) {
+  const s = quizState;
+  if (s.result) return;
+  const item = s.list[s.index];
+  const ok = normalizeEng(s.input) === normalizeEng(item.a);
+  s.result = { ok };
+  if (ok) s.correctList.push(item); else s.wrongList.push(item);
+  renderEnglish(main, cur);
+}
+function advanceEnglish(main, cur) {
+  const s = quizState;
+  s.index++; s.result = null; s.input = '';
+  if (s.index >= s.list.length) { finishEnglish(s); return; }
+  renderEnglish(main, cur);
+}
+function initEnglish(opts) {
+  return {
+    type: 'english', title: '英語暗唱テスト対策', modeName: '記述式モード', subject: 'other',
+    list: (opts && opts.list ? opts.list.slice() : shuffle(ENGLISH_QA.map(x => ({...x})))),
+    index: 0, result: null, input: '',
+    correctList: [], wrongList: [], _started: false
+  };
+}
+function finishEnglish(s) {
+  stopTimer();
+  replaceNav('result', {
+    title: s.title, modeName: s.modeName, elapsed: elapsedSec(),
+    correct: s.correctList.length, total: s.list.length, subject: s.subject,
+    wrongList: s.wrongList.map(x => ({q: x.q, a: x.a})),
+    retry: {kind:'english'},
+    retryWrong: s.wrongList.length > 0 ? {kind:'english', list: s.wrongList} : null
+  }, s.title, s.subject);
+}
+
+/* =========================================================
+   Kanji flashcard
+   ========================================================= */
+function loadKanjiProgress(key) {
+  try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch { return {}; }
+}
+function saveKanjiProgress(key, p) {
+  try { localStorage.setItem(key, JSON.stringify(p)); } catch {}
+}
+function renderKanjiFlash(main, cur) {
+  const subject = cur.params.subject;
+  const storageKey = subject === 'kokugo' ? 'kanjiProgress_kokugo_v1' : 'kanjiProgress_koumin_v1';
+  if (!quizState || quizState.type !== 'kanji' || quizState.navId !== cur.id) {
+    quizState = initKanji(subject, storageKey);
+    quizState.navId = cur.id;
+  }
+  const s = quizState;
+  const cards = s.mode === 'read' ? s.readCards : s.writeCards;
+  if (!s.deck || s.deck.length === 0) buildKanjiDeck(s);
+  const known = countStatus(s, 'known');
+  const review = countStatus(s, 'review');
+  const unseen = cards.length - known - review;
+  main.innerHTML = `
+    <div class="kanji-wrap">
+      <div class="kanji-modebar">
+        <button data-mode="read" aria-pressed="${s.mode==='read'}">読みモード (${s.readCards.length})</button>
+        <button data-mode="write" aria-pressed="${s.mode==='write'}">書きモード (${s.writeCards.length})</button>
+      </div>
+      <div class="kanji-toolbar">
+        <label style="color:var(--muted);font-size:.85rem;">出題範囲
+          <select id="kjFilter">
+            <option value="all" ${s.filter==='all'?'selected':''}>すべて</option>
+            <option value="unseen" ${s.filter==='unseen'?'selected':''}>未回答のみ</option>
+            <option value="review" ${s.filter==='review'?'selected':''}>要復習のみ</option>
+            <option value="known" ${s.filter==='known'?'selected':''}>覚えたもの</option>
+          </select>
+        </label>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" id="kjShuffle" style="min-height:38px;padding:8px 12px;font-size:.85rem;">⤨ シャッフル</button>
+          <button class="btn" id="kjReset" style="min-height:38px;padding:8px 12px;font-size:.85rem;">進捗リセット</button>
+        </div>
+      </div>
+      <div class="kanji-stats">
+        <div class="ks"><div class="l">覚えた</div><div class="v g">${known}</div></div>
+        <div class="ks"><div class="l">要復習</div><div class="v r">${review}</div></div>
+        <div class="ks"><div class="l">未回答</div><div class="v">${unseen}</div></div>
+      </div>
+      <div class="kanji-progress"><div style="width:${cards.length ? (known/cards.length*100) : 0}%"></div></div>
+      <div id="kjBody"></div>
+    </div>
+  `;
+  main.querySelectorAll('.kanji-modebar button').forEach(b => {
+    b.addEventListener('click', () => {
+      s.mode = b.dataset.mode;
+      buildKanjiDeck(s);
+      renderKanjiFlash(main, cur);
+    });
+  });
+  document.getElementById('kjFilter').addEventListener('change', (e) => {
+    s.filter = e.target.value;
+    buildKanjiDeck(s);
+    renderKanjiFlash(main, cur);
+  });
+  document.getElementById('kjShuffle').addEventListener('click', () => { buildKanjiDeck(s); renderKanjiFlash(main, cur); });
+  document.getElementById('kjReset').addEventListener('click', () => {
+    if (confirm('このブラウザに保存した「覚えた／要復習」の記録をすべて消しますか？')) {
+      s.progress = {};
+      saveKanjiProgress(s.storageKey, s.progress);
+      buildKanjiDeck(s);
+      renderKanjiFlash(main, cur);
+    }
+  });
+  const body = document.getElementById('kjBody');
+  if (!s.deck.length) {
+    body.innerHTML = `
+      <section style="padding:40px;text-align:center;border:1px dashed #46546a;border-radius:18px;background:#171d28aa;">
+        <h2 style="margin:0 0 8px;">この範囲は空です</h2>
+        <p style="color:var(--muted);margin:0 0 16px;">条件に合うカードがありません。</p>
+        <button class="btn primary" id="kjAllBtn">すべてのカードに戻る</button>
+      </section>`;
+    document.getElementById('kjAllBtn').addEventListener('click', () => {
+      s.filter = 'all';
+      buildKanjiDeck(s);
+      renderKanjiFlash(main, cur);
+    });
+    return;
+  }
+  if (s.index >= s.deck.length) s.index = s.deck.length - 1;
+  if (s.index < 0) s.index = 0;
+  const id = s.deck[s.index];
+  const pair = cards[id];
+  const prompt = pair[0];
+  const answer = pair[1];
+  const status = statusOfKanji(s, id);
+  const statusLabel = status === 'known' ? '覚えた' : status === 'review' ? '要復習' : '未回答';
+  const isWrite = s.mode === 'write';
+  body.innerHTML = `
+    <div style="background:linear-gradient(145deg,#202939,#171d28 70%);border:1px solid #3a485c;border-radius:20px;padding:22px 28px;position:relative;overflow:hidden;">
+      <div style="display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem;">
+        <span>${isWrite ? 'WRITING MODE' : 'READING MODE'}</span>
+        <span class="pill">${statusLabel}</span>
+      </div>
+      <div style="text-align:center;padding:28px 0 18px;">
+        <div style="color:var(--teal);font-size:.85rem;font-weight:800;margin-bottom:14px;">${isWrite ? '漢字で書いてみよう' : '読みを答えよう'}</div>
+        <div style="font-size:${isWrite ? 'clamp(1.8rem,4.5vw,3rem)' : 'clamp(2.5rem,7vw,4.5rem)'};font-weight:850;letter-spacing:.03em;line-height:1.35;">${esc(prompt)}</div>
+      </div>
+      <div style="text-align:center;min-height:60px;">
+        <div style="color:var(--muted);font-size:.76rem;margin-bottom:6px;">${isWrite ? '正解' : 'よみ'}</div>
+        <div style="font-size:clamp(1.5rem,4vw,2.4rem);font-weight:850;color:var(--gold);${s.revealed ? '' : 'visibility:hidden;'}">${esc(answer)}</div>
+      </div>
+      <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        ${s.revealed
+          ? `<button class="btn gold" id="kjReview">↻ 要復習</button><button class="btn green" id="kjKnown">✓ 覚えた</button>`
+          : `<button class="btn primary" id="kjReveal">答えを見る [Space]</button>`}
+      </div>
+    </div>
+    <div class="nav-row" style="margin-top:12px;">
+      <button class="btn" id="kjPrev" ${s.index === 0 ? 'disabled' : ''}>← 前へ</button>
+      <button class="btn" id="kjSkip">パスして次へ →</button>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:12px;">${s.index + 1} / ${s.deck.length} 枚目</p>
+  `;
+  const reveal = () => { s.revealed = true; renderKanjiFlash(main, cur); };
+  const next = () => { s.index = (s.index + 1) % s.deck.length; s.revealed = false; renderKanjiFlash(main, cur); };
+  const prev = () => { if (s.index > 0) s.index--; s.revealed = false; renderKanjiFlash(main, cur); };
+  const mark = (status) => {
+    s.progress[`${s.mode}:${id}`] = status;
+    saveKanjiProgress(s.storageKey, s.progress);
+    next();
+  };
+  const rv = document.getElementById('kjReveal'); if (rv) rv.addEventListener('click', reveal);
+  const kn = document.getElementById('kjKnown'); if (kn) kn.addEventListener('click', () => mark('known'));
+  const rc = document.getElementById('kjReview'); if (rc) rc.addEventListener('click', () => mark('review'));
+  document.getElementById('kjPrev').addEventListener('click', prev);
+  document.getElementById('kjSkip').addEventListener('click', next);
+  keyHandler = (e) => {
+    if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); if (!s.revealed) reveal(); else next(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+  };
+}
+function initKanji(subject, storageKey) {
+  const isKokugo = subject === 'kokugo';
+  const readCards = isKokugo ? READ_CARDS : KOUMIN_KANJI;
+  const writeCards = isKokugo ? WRITE_CARDS : KOUMIN_KANJI.map(([kanji, yomi]) => [yomi, kanji]);
+  return {
+    type: 'kanji',
+    subject,
+    storageKey,
+    readCards, writeCards,
+    mode: 'read',
+    filter: 'all',
+    deck: [],
+    index: 0,
+    revealed: false,
+    progress: loadKanjiProgress(storageKey)
+  };
+}
+function statusOfKanji(s, id) {
+  return s.progress[`${s.mode}:${id}`] || 'unseen';
+}
+function countStatus(s, status) {
+  const cards = s.mode === 'read' ? s.readCards : s.writeCards;
+  return cards.filter((_, i) => statusOfKanji(s, i) === status).length;
+}
+function buildKanjiDeck(s) {
+  const cards = s.mode === 'read' ? s.readCards : s.writeCards;
+  let ids = cards.map((_, i) => i);
+  if (s.filter !== 'all') ids = ids.filter(id => statusOfKanji(s, id) === s.filter);
+  s.deck = shuffle(ids);
+  s.index = 0;
+  s.revealed = false;
+}
+
+/* =========================================================
+   Result
+   ========================================================= */
+function renderResult(main, cur) {
+  const p = cur.params;
+  const ratio = p.correct !== null && p.correct !== undefined ? Math.round(p.correct / p.total * 100) : null;
+  main.innerHTML = `
+    <div class="result-wrap">
+      <div class="result-card">
+        <div class="mode">${esc(p.modeName || 'RESULT')}</div>
+        <h2>${esc(p.title)}</h2>
+        <div class="result-stats">
+          <div class="rs"><div class="l">クリアタイム</div><div class="v">${fmtTime(p.elapsed || 0)}</div></div>
+          ${p.correct !== null && p.correct !== undefined ? `
+            <div class="rs"><div class="l">スコア</div><div class="v green">${p.correct} / ${p.total}</div></div>
+            <div class="rs"><div class="l">正答率</div><div class="v">${ratio}%</div></div>
+          ` : `
+            <div class="rs"><div class="l">問題数</div><div class="v">${p.total}</div></div>
+          `}
+        </div>
+        ${p.note ? `<div style="color:var(--muted);font-size:.85rem;">${esc(p.note)}</div>` : ''}
+        ${p.wrongList && p.wrongList.length ? `
+          <div class="wrong-list" style="margin-top:16px;">
+            <h3>間違えた問題 (${p.wrongList.length})</h3>
+            ${p.wrongList.map(w => `<div class="wi"><div class="wq">${esc(w.q)}</div><div class="wa">${esc(w.a)}</div></div>`).join('')}
+          </div>
+        ` : ''}
+        <div class="result-actions">
+          ${p.retryWrong ? `<button class="btn gold" id="retryWrongBtn">間違えた問題だけをやり直す</button>` : ''}
+          ${p.retry ? `<button class="btn primary" id="retryBtn">もう一度プレイ</button>` : ''}
+          <button class="btn" id="backHomeBtn">${esc((p.subject === 'koumin' ? '公民ホーム' : p.subject === 'gijutsu' ? '技家ホーム' : p.subject === 'other' ? 'その他ホーム' : p.subject === 'kanji' ? '漢字ホーム' : 'ホーム'))}へ戻る</button>
+        </div>
+      </div>
+    </div>
+  `;
+  if (p.retryWrong) {
+    document.getElementById('retryWrongBtn').addEventListener('click', () => {
+      const kind = p.retryWrong.kind;
+      if (kind === 'numWrite') {
+        quizState = {type:'numWrite', title:'公民数字系', modeName:'記述式モード', subject:'koumin', list: p.retryWrong.list.slice(), index:0, result:null, input:'', correctList:[], wrongList:[], _started:false};
+        goTo('quizWrite', {opts: quizState}, '公民数字系（記述式モード）', 'koumin');
+      } else if (kind === 'english') {
+        quizState = {type:'english', title:'英語暗唱テスト対策', modeName:'記述式モード', subject:'other', list: p.retryWrong.list.slice(), index:0, result:null, input:'', correctList:[], wrongList:[], _started:false};
+        goTo('quizWrite', {opts: quizState}, '英語暗唱テスト対策', 'other');
+      }
+    });
+  }
+  if (p.retry) {
+    document.getElementById('retryBtn').addEventListener('click', () => {
+      const k = p.retry.kind;
+      if (k === 'flash') {
+        const o = p.retry.opts;
+        startFlash({title:o.title, modeName:o.modeName, data:o.data, subject:o.subject, isDesc:o.isDesc});
+      } else if (k === 'choice') {
+        const o = p.retry.opts;
+        startChoice({title:o.title, modeName:o.modeName, data:o.data, subject:o.subject});
+      } else if (k === 'numWrite') {
+        startNumWrite();
+      } else if (k === 'numChoice') {
+        startNumChoice();
+      } else if (k === 'fill') {
+        startDescFill();
+      } else if (k === 'denki') {
+        startDenki();
+      } else if (k === 'english') {
+        startEnglish();
+      }
+    });
+  }
+  document.getElementById('backHomeBtn').addEventListener('click', () => {
+    // pop until we reach the subject home
+    const subjScreen = p.subject;
+    while (nav.length > 1 && current().screen !== subjScreen) nav.pop();
+    render();
+  });
+  keyHandler = (e) => {
+    if (e.code === 'Space' || e.key === 'Enter') {
+      e.preventDefault();
+      if (document.getElementById('retryBtn')) document.getElementById('retryBtn').click();
+    }
+  };
+}
+
+/* =========================================================
+   Init
+   ========================================================= */
+render();
+</script>
+</body>
+</html>
